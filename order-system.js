@@ -620,8 +620,12 @@
       const itemSummary = document.createElement('p');
       itemSummary.className = 'tracker-items';
       itemSummary.textContent =
-        order.items.map((i) => `${i.qty}× ${i.name}`).join(' · ') +
-        (order.note ? ` — Note: ${order.note}` : '');
+        order.items
+          .map((i) => {
+            const isMeal = i.id && (i.id.startsWith('veg-meal:') || i.id.startsWith('nonveg-meal:'));
+            return isMeal && i.title ? `${i.qty}× ${i.name} (${i.title})` : `${i.qty}× ${i.name}`;
+          })
+          .join(' · ') + (order.note ? ` — Note: ${order.note}` : '');
 
       // 5-Stage Real-Time Stepper
       const stepper = document.createElement('ol');
