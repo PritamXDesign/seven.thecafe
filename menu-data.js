@@ -58,8 +58,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'coffee',
       name: 'BLACK COFFEE',
       title: 'Hot Black Coffee',
-      price: 69,
-      priceLabel: '₹69',
+      price: null,
+      priceLabel: '₹TBD',
       description: 'Bold, freshly brewed black coffee with a clean finish.',
       ingredients: ['Coffee', 'Hot water', 'Optional sugar'],
       preparation: [
@@ -79,8 +79,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'coffee',
       name: 'COLD COFFEE',
       title: 'Classic Cold Coffee',
-      price: 129,
-      priceLabel: '₹129',
+      price: null,
+      priceLabel: '₹TBD',
       description:
         'Smooth, chilled and creamy coffee, perfect for a refreshing break.',
       ingredients: ['Coffee', 'Chilled milk', 'Sugar', 'Ice cubes'],
@@ -125,8 +125,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'tea',
       name: 'MILK TEA',
       title: 'Classic Indian Milk Tea',
-      price: 40,
-      priceLabel: '₹40',
+      price: null,
+      priceLabel: '₹TBD',
       description:
         'Traditional Indian chai brewed with milk, tea leaves and aromatic spices.',
       ingredients: [
@@ -182,8 +182,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'burgers',
       name: 'CLASSIC VEG BURGER',
       title: 'Crispy Aloo Tikki Burger',
-      price: 99,
-      priceLabel: '₹99',
+      price: null,
+      priceLabel: '₹TBD',
       description:
         'A crispy golden potato patty layered with fresh vegetables and creamy sauces in a soft toasted burger bun.',
       ingredients: [
@@ -214,8 +214,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'burgers',
       name: 'CLASSIC CHICKEN BURGER',
       title: 'Crispy Chicken Patty Burger',
-      price: 149,
-      priceLabel: '₹149',
+      price: null,
+      priceLabel: '₹TBD',
       description:
         'A juicy chicken burger featuring a crispy chicken patty, fresh vegetables and creamy sauces inside a toasted bun.',
       ingredients: [
@@ -279,8 +279,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'sandwiches',
       name: 'CLASSIC VEG SANDWICH',
       title: 'Grilled Potato & Veg Sandwich',
-      price: 89,
-      priceLabel: '₹89',
+      price: null,
+      priceLabel: '₹TBD',
       description:
         'A golden grilled sandwich filled with seasoned potatoes, fresh vegetables and a flavourful spread.',
       ingredients: [
@@ -311,8 +311,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'sandwiches',
       name: 'CLASSIC CHICKEN SANDWICH',
       title: 'Grilled Savoury Chicken Sandwich',
-      price: 129,
-      priceLabel: '₹129',
+      price: null,
+      priceLabel: '₹TBD',
       description:
         'A grilled sandwich filled with savoury cooked chicken, fresh vegetables and a creamy spread.',
       ingredients: [
@@ -377,8 +377,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'hotdogs',
       name: 'CLASSIC CHICKEN HOTDOG',
       title: 'American-Style Chicken Hotdog',
-      price: 139,
-      priceLabel: '₹139',
+      price: null,
+      priceLabel: '₹TBD',
       description:
         'A classic American-style chicken sausage in a soft toasted bun with sautéed onions, mustard, mayonnaise and tomato ketchup.',
       ingredients: [
@@ -408,8 +408,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'sides',
       name: 'CLASSIC FRENCH FRIES',
       title: 'Crispy Golden Fries',
-      price: 79,
-      priceLabel: '₹79',
+      price: null,
+      priceLabel: '₹TBD',
       description: 'Golden, crispy potato fries seasoned and served hot.',
       ingredients: ['Potatoes', 'Cooking oil', 'Salt', 'Seasoning'],
       preparation: [
@@ -429,8 +429,8 @@ window.SEVEN_MENU_DATA = {
       categoryId: 'sides',
       name: 'POTATO WEDGES',
       title: 'Seasoned Crispy Potato Wedges',
-      price: 99,
-      priceLabel: '₹99',
+      price: null,
+      priceLabel: '₹TBD',
       description:
         'Chunky potato wedges with a crispy exterior, soft centre and savoury seasoning.',
       ingredients: [
