@@ -1,6 +1,6 @@
 # SEVEN: The Cafe — Ranchi
 
-**Brews, Bites & Good Times.** · *YUM HAIN HUM.*
+**Brews, Bites & Good Times.**
 
 Single-page website and interactive digital launch menu for **SEVEN: The Cafe**, opening soon in **Ranchi, Jharkhand**.
 
