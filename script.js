@@ -121,10 +121,6 @@
         return;
       }
 
-      document.dispatchEvent(
-        new CustomEvent('seven:contact-registered', { detail: { contact } })
-      );
-
       if (feedback) {
         feedback.textContent = `You're on the Ranchi opening list, ${name}! See you at SEVEN soon.`;
         feedback.className = 'form-feedback is-success';
@@ -466,5 +462,4 @@
   renderCategoryNav();
   renderMenuSections();
   setupScrollSpy();
-  document.dispatchEvent(new CustomEvent('seven:menu-rendered'));
 })();

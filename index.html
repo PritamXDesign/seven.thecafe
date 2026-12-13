@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -48,8 +48,7 @@
           </p>
 
           <div class="hero-cta-row">
-            <button type="button" class="btn btn-accent" id="hero-order-btn">Order Food</button>
-            <a href="#menu" class="btn btn-outline-light">Explore the Menu</a>
+            <a href="#menu" class="btn btn-accent">Explore the Menu</a>
             <button type="button" class="btn btn-outline-light" data-open-modal>
               Get Opening Day Invite
             </button>
@@ -153,30 +152,6 @@
             Fourteen signature items across six chapters &mdash; select <strong>Recipe &amp; Details</strong> on any item to inspect full preparation steps.
           </p>
         </div>
-
-        <!-- In-Cafe Location / Dedicated Wi-Fi Order Mode Bar -->
-        <div class="cafe-mode-banner" id="cafe-mode-banner">
-          <div class="cafe-mode-info">
-            <span class="cafe-mode-dot" aria-hidden="true"></span>
-            <p id="cafe-mode-status">Browsing standard menu &middot; Connect to SEVEN_CAFE_GUEST Wi-Fi or verify cafe location to order</p>
-          </div>
-          <div class="cafe-mode-actions">
-            <button type="button" class="cafe-mode-btn" id="detect-location-btn">Verify Cafe Location</button>
-            <button type="button" class="cafe-mode-btn is-accent" id="toggle-cafe-mode-btn">Simulate Cafe Wi-Fi / Location</button>
-          </div>
-        </div>
-
-        <!-- Live Kitchen Order Status Tracker (Visible in Cafe Mode with active orders) -->
-        <section class="live-tracker-section" id="live-order-tracker" aria-labelledby="tracker-heading" hidden>
-          <div class="tracker-section-head">
-            <div>
-              <p class="editorial-kicker">REAL-TIME KITCHEN STATUS</p>
-              <h3 id="tracker-heading" class="tracker-section-title">Your Live Order</h3>
-            </div>
-            <span class="tracker-live-badge">LIVE</span>
-          </div>
-          <div id="live-orders-list" class="live-orders-list"></div>
-        </section>
 
         <!-- Category Navigation & Dietary Filter Bar -->
         <div class="menu-toolbar">
@@ -525,87 +500,7 @@
     </div>
   </dialog>
 
-  <!-- Floating Table Order Bar (Cafe Mode only) -->
-  <div class="order-bar" id="order-bar" hidden>
-    <div class="container order-bar-inner">
-      <div class="order-bar-summary">
-        <strong id="order-bar-count">0 items selected</strong>
-        <span id="order-bar-items"></span>
-      </div>
-      <div class="order-bar-actions">
-        <button type="button" class="btn btn-outline-light btn-sm" id="open-tracker-btn" hidden>Live Order Status</button>
-        <button type="button" class="btn btn-accent btn-sm" id="open-order-modal-btn">Review &amp; Place Order</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Table Order Checkout Modal -->
-  <dialog class="rsvp-dialog order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-    <div class="rsvp-dialog-box">
-      <div class="rsvp-dialog-header">
-        <div>
-          <p class="editorial-kicker">AT-CAFE TABLE ORDER</p>
-          <h2 id="order-dialog-title">Confirm Your Order</h2>
-        </div>
-        <button type="button" class="rsvp-dialog-close" id="order-dialog-close" aria-label="Close order modal">&times;</button>
-      </div>
-
-      <p id="order-cart-empty" class="rsvp-dialog-sub" hidden>Your order tray is empty. Add items from the menu first.</p>
-      <ul id="order-cart-list" class="order-cart-list"></ul>
-
-      <form class="rsvp-form" id="place-order-form" novalidate>
-        <div class="field">
-          <label for="order-email-input">Registered Email or Phone Number</label>
-          <div class="verify-input-row">
-            <input type="text" id="order-email-input" placeholder="you@example.com or +91 98..." required autocomplete="email">
-            <button type="button" class="verify-btn" id="send-email-otp-btn">Verify</button>
-          </div>
-          <p class="verify-hint" id="email-verify-hint">Must be registered on SEVEN Opening List (sample: <code>demo@seventhecafe.in</code> or <code>9876543210</code>).</p>
-        </div>
-
-        <div class="field otp-verify-box" id="email-otp-row" hidden>
-          <label for="order-otp-input">Enter 6-Digit Verification Code</label>
-          <div class="verify-input-row">
-            <input type="text" id="order-otp-input" inputmode="numeric" maxlength="6" placeholder="6-digit code">
-            <button type="button" class="verify-btn is-confirm" id="confirm-email-otp-btn">Confirm Code</button>
-          </div>
-          <p class="verify-hint" id="email-otp-preview"></p>
-        </div>
-
-        <div class="field">
-          <label for="order-table-input">Table Number or Pickup Name</label>
-          <input type="text" id="order-table-input" placeholder="e.g. Table 04 or Aarav" required>
-        </div>
-        <div class="field">
-          <label for="order-note-input">Kitchen Note (Optional)</label>
-          <input type="text" id="order-note-input" placeholder="e.g. Less sugar, extra crisp">
-        </div>
-
-        <fieldset class="field payment-fieldset">
-          <legend>Payment Method</legend>
-          <div class="payment-options">
-            <label class="payment-option">
-              <input type="radio" name="paymentMethod" value="Cash" checked>
-              <span>Cash</span>
-              <small>Pay at counter</small>
-            </label>
-            <label class="payment-option">
-              <input type="radio" name="paymentMethod" value="UPI">
-              <span>UPI</span>
-              <small>GPay / PhonePe / Paytm</small>
-            </label>
-          </div>
-          <p class="verify-hint" id="payment-upi-hint" hidden>Scan SEVEN Caf&eacute; UPI QR at counter or pay to <code>seventhecafe@upi</code>.</p>
-        </fieldset>
-
-        <button type="submit" class="btn btn-primary btn-full" id="submit-order-btn" disabled>Verify Email / Phone to Book Order</button>
-        <p class="form-feedback" id="order-form-feedback" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </dialog>
-
-  <script src="menu-data.js?v=18"></script>
-  <script src="script.js?v=18"></script>
-  <script src="order-system.js?v=18"></script>
+  <script src="menu-data.js?v=19"></script>
+  <script src="script.js?v=19"></script>
 </body>
 </html>
