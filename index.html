@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -91,37 +91,46 @@
       </div>
     </section>
 
-    <!-- Philosophy / Why Seven (Interactive Infographic) -->
+    <!-- Philosophy / Why Seven (Editorial Brand & Chapter Breakdown) -->
     <section class="philosophy section-pad" id="philosophy">
+      <div class="philosophy-bg-media" aria-hidden="true">
+        <img src="assets/menu-spread.jpg" alt="" loading="lazy">
+      </div>
       <div class="container philosophy-grid">
-        <div class="infographic-stage" aria-label="SEVEN Cafe Launch Infographic">
-          <div class="infographic-ring">
-            <div class="infographic-center">
-              <span class="infographic-big">14</span>
-              <span class="infographic-sub">Signature Recipes</span>
+        <div class="editorial-seven-panel" aria-label="SEVEN Cafe 6-Chapter Menu Breakdown">
+          <div class="seven-sculptural-header">
+            <svg class="seven-vector-mark" viewBox="0 0 120 140" width="84" height="98" aria-hidden="true">
+              <path d="M18 18 H78 L68 38 H28 Z" fill="#183C32" transform="translate(5,5)" />
+              <path d="M84 18 H108 L58 128 L46 106 Z" fill="#183C32" transform="translate(5,5)" />
+              <path d="M18 18 H78 L68 38 H28 Z" fill="#FFE100" />
+              <path d="M84 18 H108 L58 128 L46 106 Z" fill="#FFE100" />
+            </svg>
+            <div>
+              <span class="seven-panel-kicker">SIX CHAPTERS · FOURTEEN RECIPES</span>
+              <p class="seven-panel-quote">Every item made fresh to order — nothing frozen, nothing filler.</p>
             </div>
           </div>
 
-          <div class="infographic-metrics">
-            <button type="button" class="info-stat is-active" data-pillar="brews" aria-pressed="true">
-              <span class="info-stat-val">05</span>
-              <span class="info-stat-lbl">Coffee &amp; Tea</span>
+          <div class="chapter-bars" role="group" aria-label="Interactive chapter breakdown">
+            <button type="button" class="chapter-bar-btn is-active" data-pillar="brews" aria-pressed="true">
+              <span class="bar-head"><span>01–02 · Coffee &amp; Tea</span><strong>5 Varieties</strong></span>
+              <span class="bar-track"><span class="bar-fill" style="width: 72%"></span></span>
             </button>
-            <button type="button" class="info-stat" data-pillar="mains" aria-pressed="false">
-              <span class="info-stat-val">07</span>
-              <span class="info-stat-lbl">Burgers, Sandwiches &amp; Dog</span>
+            <button type="button" class="chapter-bar-btn" data-pillar="mains" aria-pressed="false">
+              <span class="bar-head"><span>03–05 · Burgers, Sandwiches &amp; Hotdog</span><strong>7 Varieties</strong></span>
+              <span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span>
             </button>
-            <button type="button" class="info-stat" data-pillar="sides" aria-pressed="false">
-              <span class="info-stat-val">02</span>
-              <span class="info-stat-lbl">Crispy Sides</span>
+            <button type="button" class="chapter-bar-btn" data-pillar="sides" aria-pressed="false">
+              <span class="bar-head"><span>06 · Fries &amp; Wedges</span><strong>2 Varieties</strong></span>
+              <span class="bar-track"><span class="bar-fill" style="width: 32%"></span></span>
             </button>
-            <button type="button" class="info-stat" data-pillar="meals" aria-pressed="false">
-              <span class="info-stat-val">5%</span>
-              <span class="info-stat-lbl">Off Any 3-Pick Meal</span>
+            <button type="button" class="chapter-bar-btn" data-pillar="meals" aria-pressed="false">
+              <span class="bar-head"><span>Combo Meals · Any 3 Picks</span><strong>5% OFF</strong></span>
+              <span class="bar-track"><span class="bar-fill is-yellow" style="width: 55%"></span></span>
             </button>
           </div>
 
-          <div class="infographic-spotlight" id="infographic-spotlight" aria-live="polite">
+          <div class="editorial-spotlight" id="infographic-spotlight" aria-live="polite">
             <span class="spotlight-kicker">01–02 · BREWS</span>
             <p>Manual hot black coffee, chilled creamy cold coffee, classic milk coffee, Indian masala chai, and light black tea.</p>
           </div>
@@ -545,7 +554,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=20"></script>
-  <script src="script.js?v=20"></script>
+  <script src="menu-data.js?v=21"></script>
+  <script src="script.js?v=21"></script>
 </body>
 </html>
