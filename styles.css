@@ -284,60 +284,14 @@ a {
 }
 
 .hero-grid {
-  position: relative;
-  z-index: 2;
   display: grid;
   gap: 2.75rem;
   align-items: center;
 }
 
-@media (min-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 3.75rem;
-  }
-
-  .hero-visual {
-    position: static;
-  }
-
-  .hero-frame {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
-    background: var(--forest);
-  }
-
-  .hero-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgba(24, 60, 50, 0.94) 0%,
-      rgba(24, 60, 50, 0.82) 46%,
-      rgba(24, 60, 50, 0.28) 100%
-    );
-  }
-
-  .hero-frame > img {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: cover;
-    object-position: center 45%;
-  }
-
-  .floating-badge {
-    left: auto;
-    right: clamp(1.5rem, 4vw, 3.5rem);
-    bottom: clamp(1.5rem, 3.5vw, 2.5rem);
-    z-index: 2;
-    max-width: 360px;
-  }
+.hero-copy {
+  position: relative;
+  z-index: 2;
 }
 
 .opening-pill {
@@ -470,6 +424,55 @@ a {
 .floating-badge span {
   font-size: 0.76rem;
   color: rgba(242, 239, 229, 0.84);
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.75rem;
+  }
+
+  .hero-visual {
+    position: static;
+  }
+
+  .hero-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background: var(--forest);
+  }
+
+  .hero-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(24, 60, 50, 0.94) 0%,
+      rgba(24, 60, 50, 0.8) 46%,
+      rgba(24, 60, 50, 0.22) 100%
+    );
+  }
+
+  .hero-frame > img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .floating-badge {
+    left: auto;
+    right: clamp(1.5rem, 4vw, 3.5rem);
+    bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+    z-index: 2;
+    max-width: 360px;
+  }
 }
 
 /* Typography Helpers */
