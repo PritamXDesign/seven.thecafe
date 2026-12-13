@@ -2129,3 +2129,66 @@ a {
   color: rgba(242, 239, 229, 0.75);
   border-color: rgba(255, 255, 255, 0.2);
 }
+
+/* Registered Email Verification in Order Modal */
+.verify-input-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.verify-input-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.verify-btn {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--forest);
+  background: var(--forest);
+  color: var(--yellow);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.verify-btn.is-confirm {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--forest-deep);
+}
+
+.verify-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.verify-hint.is-ok {
+  color: var(--veg-green);
+  font-weight: 600;
+}
+
+.verify-hint.is-err {
+  color: var(--nonveg-red);
+  font-weight: 600;
+}
+
+.otp-verify-box {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+}
+
+.otp-verify-box[hidden] {
+  display: none;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

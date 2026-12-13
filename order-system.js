@@ -28,6 +28,8 @@
 
   const STORAGE_KEY_ORDERS = 'seven_cafe_orders_v1';
   const STORAGE_KEY_MODE = 'seven_cafe_order_mode_v1';
+  const STORAGE_KEY_EMAILS = 'seven_cafe_registered_emails_v1';
+  const STORAGE_KEY_VERIFIED_EMAIL = 'seven_cafe_verified_email_v1';
   const channel =
     typeof BroadcastChannel !== 'undefined'
       ? new BroadcastChannel('seven_cafe_orders')
@@ -38,6 +40,9 @@
   let cart = []; // [{ id, name, title, isVeg, qty }]
   let orders = loadOrders();
   let autoTimers = new Map();
+  let pendingOtp = '';
+  let pendingEmail = '';
+  let verifiedEmail = sessionStorage.getItem(STORAGE_KEY_VERIFIED_EMAIL) || '';
 
   // DOM refs
   const modeBanner = document.getElementById('cafe-mode-banner');
@@ -58,6 +63,14 @@
   const orderTableInput = document.getElementById('order-table-input');
   const orderNoteInput = document.getElementById('order-note-input');
   const orderFeedback = document.getElementById('order-form-feedback');
+  const orderEmailInput = document.getElementById('order-email-input');
+  const sendOtpBtn = document.getElementById('send-email-otp-btn');
+  const emailVerifyHint = document.getElementById('email-verify-hint');
+  const emailOtpRow = document.getElementById('email-otp-row');
+  const orderOtpInput = document.getElementById('order-otp-input');
+  const confirmOtpBtn = document.getElementById('confirm-email-otp-btn');
+  const emailOtpPreview = document.getElementById('email-otp-preview');
+  const submitOrderBtn = document.getElementById('submit-order-btn');
 
   const trackerSection = document.getElementById('live-order-tracker');
   const trackerList = document.getElementById('live-orders-list');
@@ -411,12 +424,57 @@
     });
   }
 
-  function placeOrder(tableOrName, note) {
+  function getRegisteredEmails() {
+    const defaults = ['demo@seventhecafe.in', 'hello@seventhecafe.in'];
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_EMAILS);
+      const saved = raw ? JSON.parse(raw) : [];
+      return Array.from(new Set([...defaults, ...saved]));
+    } catch {
+      return defaults;
+    }
+  }
+
+  function registerEmail(email) {
+    const clean = (email || '').trim().toLowerCase();
+    if (!clean || !clean.includes('@')) return;
+    const list = getRegisteredEmails();
+    if (!list.includes(clean)) {
+      list.push(clean);
+      try {
+        localStorage.setItem(STORAGE_KEY_EMAILS, JSON.stringify(list));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  }
+
+  function syncVerificationUI() {
+    if (!submitOrderBtn) return;
+    if (verifiedEmail) {
+      if (orderEmailInput && !orderEmailInput.value) {
+        orderEmailInput.value = verifiedEmail;
+      }
+      if (emailVerifyHint) {
+        emailVerifyHint.textContent = `Verified: ${verifiedEmail}`;
+        emailVerifyHint.className = 'verify-hint is-ok';
+      }
+      if (emailOtpRow) emailOtpRow.hidden = true;
+      submitOrderBtn.disabled = false;
+      submitOrderBtn.textContent = 'Place Order & Get Code';
+    } else {
+      submitOrderBtn.disabled = true;
+      submitOrderBtn.textContent = 'Verify Email to Book Order';
+    }
+  }
+
+  function placeOrder(tableOrName, note, email) {
     const now = Date.now();
     const newOrder = {
       code: generateOrderCode(),
       table: tableOrName,
       note: note,
+      email: email,
       items: cart.map((c) => ({ ...c })),
       stageIndex: 0,
       createdAt: now,
@@ -509,7 +567,9 @@
       const codeBox = document.createElement('div');
       const codeLabel = document.createElement('span');
       codeLabel.className = 'tracker-kicker';
-      codeLabel.textContent = `ORDER CODE · ${order.table} · ${formatTime(order.createdAt)}`;
+      codeLabel.textContent = `ORDER CODE · ${order.table} · ${formatTime(order.createdAt)}${
+        order.email ? ` · ${order.email}` : ''
+      }`;
       const codeVal = document.createElement('h4');
       codeVal.className = 'tracker-code';
       codeVal.textContent = order.code;
@@ -600,8 +660,83 @@
   if (openOrderModalBtn && orderDialog) {
     openOrderModalBtn.addEventListener('click', () => {
       renderOrderCart();
+      syncVerificationUI();
       if (orderFeedback) orderFeedback.textContent = '';
       if (typeof orderDialog.showModal === 'function') orderDialog.showModal();
+    });
+  }
+
+  if (orderEmailInput) {
+    orderEmailInput.addEventListener('input', () => {
+      const val = orderEmailInput.value.trim().toLowerCase();
+      if (verifiedEmail && val !== verifiedEmail) {
+        verifiedEmail = '';
+        sessionStorage.removeItem(STORAGE_KEY_VERIFIED_EMAIL);
+        if (emailVerifyHint) {
+          emailVerifyHint.textContent =
+            'Must be registered on SEVEN Opening List (sample: demo@seventhecafe.in).';
+          emailVerifyHint.className = 'verify-hint';
+        }
+        syncVerificationUI();
+      }
+    });
+  }
+
+  if (sendOtpBtn && orderEmailInput) {
+    sendOtpBtn.addEventListener('click', () => {
+      const email = orderEmailInput.value.trim().toLowerCase();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (emailVerifyHint) {
+          emailVerifyHint.textContent = 'Enter a valid email address.';
+          emailVerifyHint.className = 'verify-hint is-err';
+        }
+        return;
+      }
+
+      const registered = getRegisteredEmails();
+      if (!registered.includes(email)) {
+        if (emailVerifyHint) {
+          emailVerifyHint.textContent =
+            'Email not found in registered list. Register via the Opening List form on the page first (or try demo@seventhecafe.in).';
+          emailVerifyHint.className = 'verify-hint is-err';
+        }
+        if (emailOtpRow) emailOtpRow.hidden = true;
+        return;
+      }
+
+      pendingEmail = email;
+      pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
+      if (emailVerifyHint) {
+        emailVerifyHint.textContent = `Verification code sent to ${email}.`;
+        emailVerifyHint.className = 'verify-hint is-ok';
+      }
+      if (emailOtpRow) emailOtpRow.hidden = false;
+      if (emailOtpPreview) {
+        emailOtpPreview.textContent = `Inbox preview code: ${pendingOtp}`;
+        emailOtpPreview.className = 'verify-hint';
+      }
+      if (orderOtpInput) {
+        orderOtpInput.value = '';
+        orderOtpInput.focus();
+      }
+    });
+  }
+
+  if (confirmOtpBtn && orderOtpInput) {
+    confirmOtpBtn.addEventListener('click', () => {
+      const entered = orderOtpInput.value.trim();
+      if (!pendingOtp || entered !== pendingOtp) {
+        if (emailOtpPreview) {
+          emailOtpPreview.textContent = `Invalid code. Expected ${pendingOtp}.`;
+          emailOtpPreview.className = 'verify-hint is-err';
+        }
+        return;
+      }
+
+      verifiedEmail = pendingEmail;
+      sessionStorage.setItem(STORAGE_KEY_VERIFIED_EMAIL, verifiedEmail);
+      pendingOtp = '';
+      syncVerificationUI();
     });
   }
 
@@ -621,6 +756,13 @@
   if (orderForm) {
     orderForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!verifiedEmail) {
+        if (orderFeedback) {
+          orderFeedback.textContent = 'Please verify your registered email before booking.';
+          orderFeedback.className = 'form-feedback is-error';
+        }
+        return;
+      }
       const table = orderTableInput ? orderTableInput.value.trim() : '';
       const note = orderNoteInput ? orderNoteInput.value.trim() : '';
       if (!table) {
@@ -630,10 +772,17 @@
         }
         return;
       }
-      placeOrder(table, note);
+      placeOrder(table, note, verifiedEmail);
       orderForm.reset();
+      syncVerificationUI();
     });
   }
+
+  document.addEventListener('seven:email-registered', (e) => {
+    if (e.detail && e.detail.email) {
+      registerEmail(e.detail.email);
+    }
+  });
 
   if (channel) {
     channel.addEventListener('message', (e) => {
