@@ -67,11 +67,9 @@
         return;
       }
 
-      if (contact.includes('@')) {
-        document.dispatchEvent(
-          new CustomEvent('seven:email-registered', { detail: { email: contact.toLowerCase() } })
-        );
-      }
+      document.dispatchEvent(
+        new CustomEvent('seven:contact-registered', { detail: { contact } })
+      );
 
       if (feedback) {
         feedback.textContent = `You're on the Ranchi opening list, ${name}! See you at SEVEN soon.`;

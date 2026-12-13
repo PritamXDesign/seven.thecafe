@@ -424,20 +424,36 @@
     });
   }
 
+  function normalizeContact(value) {
+    const raw = (value || '').trim();
+    if (!raw) return '';
+    if (raw.includes('@')) return raw.toLowerCase();
+    const digits = raw.replace(/\D/g, '');
+    return digits.length >= 10 ? digits.slice(-10) : '';
+  }
+
+  function isValidContact(value) {
+    const raw = (value || '').trim();
+    if (raw.includes('@')) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw);
+    }
+    return raw.replace(/\D/g, '').length >= 10;
+  }
+
   function getRegisteredEmails() {
-    const defaults = ['demo@seventhecafe.in', 'hello@seventhecafe.in'];
+    const defaults = ['demo@seventhecafe.in', 'hello@seventhecafe.in', '9876543210'];
     try {
       const raw = localStorage.getItem(STORAGE_KEY_EMAILS);
       const saved = raw ? JSON.parse(raw) : [];
-      return Array.from(new Set([...defaults, ...saved]));
+      return Array.from(new Set([...defaults, ...saved.map(normalizeContact).filter(Boolean)]));
     } catch {
       return defaults;
     }
   }
 
-  function registerEmail(email) {
-    const clean = (email || '').trim().toLowerCase();
-    if (!clean || !clean.includes('@')) return;
+  function registerEmail(contact) {
+    const clean = normalizeContact(contact);
+    if (!clean) return;
     const list = getRegisteredEmails();
     if (!list.includes(clean)) {
       list.push(clean);
@@ -464,7 +480,7 @@
       submitOrderBtn.textContent = 'Place Order & Get Code';
     } else {
       submitOrderBtn.disabled = true;
-      submitOrderBtn.textContent = 'Verify Email to Book Order';
+      submitOrderBtn.textContent = 'Verify Email / Phone to Book Order';
     }
   }
 
@@ -668,13 +684,13 @@
 
   if (orderEmailInput) {
     orderEmailInput.addEventListener('input', () => {
-      const val = orderEmailInput.value.trim().toLowerCase();
+      const val = normalizeContact(orderEmailInput.value);
       if (verifiedEmail && val !== verifiedEmail) {
         verifiedEmail = '';
         sessionStorage.removeItem(STORAGE_KEY_VERIFIED_EMAIL);
         if (emailVerifyHint) {
           emailVerifyHint.textContent =
-            'Must be registered on SEVEN Opening List (sample: demo@seventhecafe.in).';
+            'Must be registered on SEVEN Opening List (sample: demo@seventhecafe.in or 9876543210).';
           emailVerifyHint.className = 'verify-hint';
         }
         syncVerificationUI();
@@ -684,35 +700,36 @@
 
   if (sendOtpBtn && orderEmailInput) {
     sendOtpBtn.addEventListener('click', () => {
-      const email = orderEmailInput.value.trim().toLowerCase();
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      const rawInput = orderEmailInput.value.trim();
+      if (!isValidContact(rawInput)) {
         if (emailVerifyHint) {
-          emailVerifyHint.textContent = 'Enter a valid email address.';
+          emailVerifyHint.textContent = 'Enter a valid email address or 10-digit phone number.';
           emailVerifyHint.className = 'verify-hint is-err';
         }
         return;
       }
 
+      const normalized = normalizeContact(rawInput);
       const registered = getRegisteredEmails();
-      if (!registered.includes(email)) {
+      if (!registered.includes(normalized)) {
         if (emailVerifyHint) {
           emailVerifyHint.textContent =
-            'Email not found in registered list. Register via the Opening List form on the page first (or try demo@seventhecafe.in).';
+            'Email or phone not found in registered list. Register via the Opening List form first (or try demo@seventhecafe.in / 9876543210).';
           emailVerifyHint.className = 'verify-hint is-err';
         }
         if (emailOtpRow) emailOtpRow.hidden = true;
         return;
       }
 
-      pendingEmail = email;
+      pendingEmail = normalized;
       pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
       if (emailVerifyHint) {
-        emailVerifyHint.textContent = `Verification code sent to ${email}.`;
+        emailVerifyHint.textContent = `Verification code sent to ${rawInput}.`;
         emailVerifyHint.className = 'verify-hint is-ok';
       }
       if (emailOtpRow) emailOtpRow.hidden = false;
       if (emailOtpPreview) {
-        emailOtpPreview.textContent = `Inbox preview code: ${pendingOtp}`;
+        emailOtpPreview.textContent = `Verification code preview: ${pendingOtp}`;
         emailOtpPreview.className = 'verify-hint';
       }
       if (orderOtpInput) {
@@ -758,7 +775,7 @@
       e.preventDefault();
       if (!verifiedEmail) {
         if (orderFeedback) {
-          orderFeedback.textContent = 'Please verify your registered email before booking.';
+          orderFeedback.textContent = 'Please verify your registered email or phone before booking.';
           orderFeedback.className = 'form-feedback is-error';
         }
         return;
@@ -778,9 +795,9 @@
     });
   }
 
-  document.addEventListener('seven:email-registered', (e) => {
-    if (e.detail && e.detail.email) {
-      registerEmail(e.detail.email);
+  document.addEventListener('seven:contact-registered', (e) => {
+    if (e.detail && e.detail.contact) {
+      registerEmail(e.detail.contact);
     }
   });
 

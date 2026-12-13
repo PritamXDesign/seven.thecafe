@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -506,12 +506,12 @@
 
       <form class="rsvp-form" id="place-order-form" novalidate>
         <div class="field">
-          <label for="order-email-input">Registered Email</label>
+          <label for="order-email-input">Registered Email or Phone Number</label>
           <div class="verify-input-row">
-            <input type="email" id="order-email-input" placeholder="you@example.com" required autocomplete="email">
-            <button type="button" class="verify-btn" id="send-email-otp-btn">Verify Email</button>
+            <input type="text" id="order-email-input" placeholder="you@example.com or +91 98..." required autocomplete="email">
+            <button type="button" class="verify-btn" id="send-email-otp-btn">Verify</button>
           </div>
-          <p class="verify-hint" id="email-verify-hint">Must be registered on SEVEN Opening List (sample: <code>demo@seventhecafe.in</code>).</p>
+          <p class="verify-hint" id="email-verify-hint">Must be registered on SEVEN Opening List (sample: <code>demo@seventhecafe.in</code> or <code>9876543210</code>).</p>
         </div>
 
         <div class="field otp-verify-box" id="email-otp-row" hidden>
@@ -531,14 +531,14 @@
           <label for="order-note-input">Kitchen Note (Optional)</label>
           <input type="text" id="order-note-input" placeholder="e.g. Less sugar, extra crisp">
         </div>
-        <button type="submit" class="btn btn-primary btn-full" id="submit-order-btn" disabled>Verify Email to Book Order</button>
+        <button type="submit" class="btn btn-primary btn-full" id="submit-order-btn" disabled>Verify Email / Phone to Book Order</button>
         <p class="form-feedback" id="order-form-feedback" role="status" aria-live="polite"></p>
       </form>
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=13"></script>
-  <script src="script.js?v=13"></script>
-  <script src="order-system.js?v=13"></script>
+  <script src="menu-data.js?v=14"></script>
+  <script src="script.js?v=14"></script>
+  <script src="order-system.js?v=14"></script>
 </body>
 </html>
