@@ -1,19 +1,20 @@
 :root {
   --forest: #183C32;
   --forest-deep: #122E26;
+  --forest-card: #133128;
   --charcoal: #202321;
   --ivory: #F2EFE5;
   --ivory-card: #FAF8F3;
   --yellow: #FFE100;
-  --brass: #B49A70;
-  --brass-ink: #846A41;
+  --brass: #C8AF82;
+  --brass-ink: #C8AF82;
   --white: #FFFFFF;
-  --muted: #505652;
-  --veg-green: #1E7E48;
-  --nonveg-red: #B44128;
-  --border: rgba(24, 60, 50, 0.13);
+  --muted: rgba(242, 239, 229, 0.78);
+  --veg-green: #2ECC71;
+  --nonveg-red: #FF7A66;
+  --border: rgba(180, 154, 112, 0.24);
   --border-dark: rgba(242, 239, 229, 0.16);
-  --border-brass: rgba(180, 154, 112, 0.35);
+  --border-brass: rgba(180, 154, 112, 0.36);
 
   --font-brand: 'Numans', system-ui, -apple-system, sans-serif;
   --font-body: 'Numans', 'Outfit', system-ui, -apple-system, sans-serif;
@@ -51,8 +52,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background-color: var(--ivory);
-  color: var(--charcoal);
+  background-color: var(--forest);
+  color: var(--ivory);
   line-height: 1.68;
   letter-spacing: 0.012em;
   -webkit-font-smoothing: antialiased;
@@ -261,12 +262,13 @@ a {
 }
 
 .btn-primary {
-  background: var(--forest);
-  color: var(--white);
+  background: var(--yellow);
+  color: var(--forest-deep);
 }
 
 .btn-primary:hover {
-  background: var(--forest-deep);
+  background: #f2d500;
+  transform: translateY(-1px);
 }
 
 .btn-outline-light {
@@ -503,7 +505,7 @@ a {
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: var(--forest);
+  color: var(--white);
 }
 
 .body-lg {
@@ -514,7 +516,7 @@ a {
 
 /* Philosophy */
 .philosophy {
-  background: var(--ivory-card);
+  background: var(--forest-deep);
   border-bottom: 1px solid var(--border);
   min-height: calc(100svh - 76px);
   display: flex;
@@ -534,20 +536,21 @@ a {
 }
 
 .philosophy-card {
-  background: var(--white);
-  border: 1px solid rgba(180, 154, 112, 0.42);
+  background: var(--forest);
+  border: 1px solid var(--border-brass);
   border-radius: var(--radius-lg);
   padding: clamp(2.75rem, 5vw, 4rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.24);
 }
 
 .philosophy-logo {
   max-width: 190px;
   width: 100%;
+  border-radius: 16px;
 }
 
 .philosophy-card-tag {
@@ -556,7 +559,7 @@ a {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: var(--brass-ink);
+  color: var(--brass);
   text-align: center;
 }
 
@@ -570,7 +573,7 @@ a {
   gap: 1.15rem;
   align-items: flex-start;
   padding: 1.25rem 1.4rem;
-  background: var(--white);
+  background: var(--forest);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   transition: transform 0.2s ease, border-color 0.2s ease;
@@ -578,14 +581,14 @@ a {
 
 .pillar:hover {
   transform: translateY(-2px);
-  border-color: rgba(24, 60, 50, 0.24);
+  border-color: var(--border-brass);
 }
 
 .pillar-num {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.85rem;
-  color: var(--forest);
+  color: var(--forest-deep);
   background: var(--yellow);
   padding: 0.35rem 0.65rem;
   border-radius: 8px;
@@ -596,7 +599,7 @@ a {
   font-family: var(--font-display);
   font-size: 1.05rem;
   margin: 0 0 0.2rem;
-  color: var(--charcoal);
+  color: var(--white);
 }
 
 .pillar p {
@@ -609,8 +612,8 @@ a {
 
 /* Complete Digital Menu Section */
 .menu-section {
-  background: var(--ivory);
-  padding-block: clamp(2rem, 4vw, 3rem);
+  background: var(--forest);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
 }
 
 .menu-intro {
@@ -788,7 +791,7 @@ a {
   gap: 0.75rem;
   padding-bottom: 1rem;
   margin-bottom: 1.75rem;
-  border-bottom: 1.5px solid var(--forest);
+  border-bottom: 1.5px solid var(--border-brass);
 }
 
 .category-head-left {
@@ -802,7 +805,7 @@ a {
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--brass-ink);
+  color: var(--brass);
 }
 
 .category-name {
@@ -810,7 +813,7 @@ a {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.2vw, 1.75rem);
   font-weight: 700;
-  color: var(--forest);
+  color: var(--white);
   text-transform: uppercase;
 }
 
@@ -833,20 +836,20 @@ a {
 }
 
 .product-card {
-  background: var(--ivory-card);
+  background: var(--forest-deep);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 8px 24px rgba(24, 60, 50, 0.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.26s ease;
 }
 
 .product-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(24, 60, 50, 0.26);
-  box-shadow: 0 18px 38px rgba(24, 60, 50, 0.11);
+  border-color: var(--border-brass);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
 }
 
 @media (min-width: 780px) {
@@ -939,7 +942,7 @@ a {
   font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: 0.01em;
-  color: var(--forest);
+  color: var(--white);
   line-height: 1.18;
 }
 
@@ -948,7 +951,7 @@ a {
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--brass-ink);
+  color: var(--brass);
 }
 
 .product-price {
@@ -980,12 +983,12 @@ a {
 .product-ingredients-line {
   margin: 0;
   font-size: 0.84rem;
-  color: var(--charcoal);
+  color: rgba(242, 239, 229, 0.9);
   line-height: 1.55;
 }
 
 .product-ingredients-line strong {
-  color: var(--forest);
+  color: var(--yellow);
 }
 
 .product-meta-row {
@@ -1040,25 +1043,26 @@ a {
   font-family: var(--font-display);
   font-size: 0.74rem;
   font-weight: 600;
-  padding: 0.22rem 0.6rem;
+  padding: 0.24rem 0.65rem;
   border-radius: 999px;
-  background: var(--ivory);
-  color: var(--charcoal);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
   border: 1px solid var(--border);
 }
 
 .meta-pill.is-veg {
-  color: var(--veg-green);
-  border-color: rgba(30, 126, 72, 0.25);
+  color: #6EE7A0;
+  border-color: rgba(46, 204, 113, 0.35);
 }
 
 .meta-pill.is-nonveg {
-  color: var(--nonveg-red);
-  border-color: rgba(180, 65, 40, 0.25);
+  color: #FFB4A2;
+  border-color: rgba(229, 83, 61, 0.38);
 }
 
 .meta-pill.is-temp {
-  color: var(--forest);
+  color: var(--yellow);
+  border-color: rgba(255, 225, 0, 0.3);
 }
 
 .detail-trigger {
@@ -1066,26 +1070,26 @@ a {
   font-family: var(--font-display);
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--forest);
+  color: var(--yellow);
   background: transparent;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 225, 0, 0.45);
   border-radius: 999px;
-  padding: 0.32rem 0.78rem;
+  padding: 0.34rem 0.85rem;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .detail-trigger:hover,
 .detail-trigger:focus-visible {
-  background: var(--forest);
-  border-color: var(--forest);
-  color: var(--white);
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--forest-deep);
 }
 
 .menu-empty {
   text-align: center;
   padding: 2.5rem 1rem;
-  background: var(--ivory-card);
+  background: var(--forest-deep);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   color: var(--muted);
@@ -1094,7 +1098,7 @@ a {
 .reset-link {
   background: none;
   border: none;
-  color: var(--forest);
+  color: var(--yellow);
   font-family: var(--font-display);
   font-weight: 700;
   text-decoration: underline;
@@ -1141,12 +1145,13 @@ a {
 }
 
 .meal-card-veg {
-  background: var(--ivory-card);
-  color: var(--charcoal);
+  background: var(--forest-deep);
+  color: var(--ivory);
+  border-color: rgba(46, 204, 113, 0.32);
 }
 
 .meal-card-nonveg {
-  background: var(--forest);
+  background: #0F2720;
   color: var(--ivory);
   border-color: var(--border-brass);
 }
@@ -1216,7 +1221,7 @@ a {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--forest);
+  color: var(--white);
 }
 
 .meal-card-nonveg .meal-title {
@@ -1279,7 +1284,7 @@ a {
 
 /* Vibe Section */
 .vibe-section {
-  background: var(--white);
+  background: var(--forest-deep);
   border-top: 1px solid var(--border);
   padding-block: clamp(4rem, 6.5vw, 5.5rem);
 }
@@ -1350,7 +1355,7 @@ a {
 
 /* Visit & Opening List */
 .visit-section {
-  background: var(--ivory);
+  background: var(--forest);
   border-top: 1px solid var(--border);
   min-height: calc(100svh - 76px);
   display: flex;
@@ -1393,19 +1398,19 @@ a {
   margin: 0.25rem 0 0;
   font-family: var(--font-display);
   font-weight: 600;
-  color: var(--charcoal);
+  color: var(--white);
 }
 
 .handle {
-  color: var(--forest);
+  color: var(--yellow);
 }
 
 .visit-form-card {
-  background: var(--ivory-card);
-  border: 1px solid rgba(180, 154, 112, 0.38);
+  background: var(--forest-deep);
+  border: 1px solid var(--border-brass);
   border-radius: var(--radius-lg);
   padding: clamp(1.85rem, 4vw, 2.65rem);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.26);
 }
 
 .form-card-head {
@@ -1422,7 +1427,7 @@ a {
 .form-card-head h3 {
   font-family: var(--font-display);
   margin: 0;
-  color: var(--forest);
+  color: var(--white);
 }
 
 .form-card-head p {
@@ -1445,7 +1450,7 @@ a {
   font-family: var(--font-display);
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--charcoal);
+  color: var(--ivory);
 }
 
 .field input,
@@ -1454,17 +1459,26 @@ a {
   font-size: 0.94rem;
   padding: 0.78rem 0.98rem;
   border-radius: var(--radius-sm);
-  border: 1.5px solid rgba(24, 60, 50, 0.2);
-  background: var(--white);
-  color: var(--charcoal);
+  border: 1.5px solid rgba(180, 154, 112, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input::placeholder {
+  color: rgba(242, 239, 229, 0.5);
+}
+
+.field select option {
+  background: var(--forest-deep);
+  color: var(--white);
 }
 
 .field input:focus,
 .field select:focus {
   outline: none;
-  border-color: var(--forest);
-  box-shadow: 0 0 0 3px rgba(24, 60, 50, 0.14);
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(255, 225, 0, 0.16);
 }
 
 .form-feedback {
@@ -1544,12 +1558,12 @@ a {
 /* Product Detail Modal */
 .product-dialog,
 .rsvp-dialog {
-  border: none;
+  border: 1px solid var(--border-brass);
   border-radius: var(--radius-lg);
   padding: 0;
-  background: var(--ivory-card);
-  color: var(--charcoal);
-  box-shadow: 0 28px 65px rgba(24, 60, 50, 0.32);
+  background: var(--forest-deep);
+  color: var(--ivory);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5);
   opacity: 1;
   transform: scale(1) translateY(0);
   transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1650,7 +1664,7 @@ a {
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 800;
-  color: var(--forest);
+  color: var(--white);
 }
 
 .detail-title {
@@ -1697,7 +1711,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--forest);
+  color: var(--yellow);
 }
 
 .detail-list,
@@ -1705,7 +1719,7 @@ a {
   margin: 0;
   padding-left: 1.15rem;
   font-size: 0.86rem;
-  color: var(--charcoal);
+  color: var(--ivory);
   display: grid;
   gap: 0.35rem;
 }
@@ -1726,11 +1740,11 @@ a {
   font-family: var(--font-display);
   font-size: 1.5rem;
   margin: 0;
-  color: var(--forest);
+  color: var(--white);
 }
 
 .rsvp-dialog-close {
-  background: var(--ivory);
+  background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border);
   width: 36px;
   height: 36px;
@@ -1738,7 +1752,7 @@ a {
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
-  color: var(--charcoal);
+  color: var(--white);
 }
 
 .rsvp-dialog-sub {
