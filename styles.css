@@ -6,8 +6,9 @@
   --ivory-card: #FAF8F3;
   --yellow: #FFE100;
   --brass: #B49A70;
+  --brass-ink: #846A41;
   --white: #FFFFFF;
-  --muted: #585D59;
+  --muted: #505652;
   --veg-green: #1E7E48;
   --nonveg-red: #B44128;
   --border: rgba(24, 60, 50, 0.13);
@@ -97,12 +98,12 @@ a {
 }
 
 .container {
-  width: min(1160px, 92vw);
+  width: min(1200px, 90vw);
   margin-inline: auto;
 }
 
 .section-pad {
-  padding-block: clamp(3.75rem, 6.5vw, 5.75rem);
+  padding-block: clamp(4.5rem, 8vw, 7rem);
 }
 
 /* Header */
@@ -486,13 +487,13 @@ a {
 
 /* Typography Helpers */
 .editorial-kicker {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.55rem;
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: var(--brass-ink);
 }
 
 .section-title {
@@ -534,13 +535,13 @@ a {
 
 .philosophy-card {
   background: var(--white);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(180, 154, 112, 0.42);
   border-radius: var(--radius-lg);
-  padding: clamp(2.25rem, 5vw, 3.25rem);
+  padding: clamp(2.75rem, 5vw, 4rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   box-shadow: var(--shadow-soft);
 }
 
@@ -552,26 +553,32 @@ a {
 .philosophy-card-tag {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--brass);
+  letter-spacing: 0.16em;
+  color: var(--brass-ink);
   text-align: center;
 }
 
 .pillar-list {
   display: grid;
-  gap: 1rem;
+  gap: 1.15rem;
 }
 
 .pillar {
   display: flex;
-  gap: 1rem;
+  gap: 1.15rem;
   align-items: flex-start;
-  padding: 1rem 1.2rem;
+  padding: 1.25rem 1.4rem;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pillar:hover {
+  transform: translateY(-2px);
+  border-color: rgba(24, 60, 50, 0.24);
 }
 
 .pillar-num {
@@ -631,15 +638,16 @@ a {
   top: 76px;
   z-index: 40;
   background: var(--forest-deep);
+  border: 1px solid rgba(180, 154, 112, 0.26);
   border-radius: var(--radius-md);
-  padding: 0.65rem 0.85rem;
+  padding: 0.75rem 1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 10px 26px rgba(24, 60, 50, 0.14);
+  gap: 0.85rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 14px 34px rgba(18, 46, 38, 0.18);
 }
 
 .category-nav {
@@ -744,7 +752,7 @@ a {
 
 .menu-sections {
   display: grid;
-  gap: 1.5rem;
+  gap: clamp(3.5rem, 6vw, 5rem);
 }
 
 .category-section {
@@ -767,8 +775,8 @@ a {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-bottom: 0.75rem;
-  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
   border-bottom: 1.5px solid var(--forest);
 }
 
@@ -783,7 +791,7 @@ a {
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--brass);
+  color: var(--brass-ink);
 }
 
 .category-name {
@@ -890,10 +898,10 @@ a {
 }
 
 .product-body {
-  padding: 1.35rem 1.45rem 1.45rem;
+  padding: 1.55rem 1.65rem 1.65rem;
   display: flex;
   flex-direction: column;
-  gap: 0.72rem;
+  gap: 0.85rem;
   flex: 1;
 }
 
@@ -903,7 +911,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: var(--brass-ink);
   margin: 0;
 }
 
@@ -917,7 +925,7 @@ a {
 .product-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: 0.01em;
   color: var(--forest);
@@ -925,11 +933,11 @@ a {
 }
 
 .product-title {
-  margin: 0.2rem 0 0;
+  margin: 0.22rem 0 0;
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: var(--brass);
+  color: var(--brass-ink);
 }
 
 .product-price {
@@ -1164,10 +1172,10 @@ a {
 }
 
 .meal-body {
-  padding: clamp(1.35rem, 3vw, 1.85rem);
+  padding: clamp(1.65rem, 3.5vw, 2.2rem);
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.25rem;
   flex: 1;
 }
 
@@ -1184,8 +1192,12 @@ a {
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--brass);
+  color: var(--brass-ink);
   margin-bottom: 0.2rem;
+}
+
+.meal-card-nonveg .meal-num {
+  color: var(--brass);
 }
 
 .meal-title {
@@ -1258,17 +1270,17 @@ a {
 .vibe-section {
   background: var(--white);
   border-top: 1px solid var(--border);
-  padding-block: clamp(3rem, 5vw, 4.25rem);
+  padding-block: clamp(4rem, 6.5vw, 5.5rem);
 }
 
 .vibe-header {
   max-width: 760px;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .vibe-grid {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 820px) {
@@ -1278,12 +1290,14 @@ a {
 }
 
 .vibe-card {
-  padding: 2rem;
+  padding: 2.25rem;
   border-radius: var(--radius-md);
   color: var(--ivory);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.85rem;
+  border-top: 3px solid var(--yellow);
+  box-shadow: 0 12px 30px rgba(24, 60, 50, 0.1);
 }
 
 .vibe-forest {
@@ -1361,7 +1375,7 @@ a {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--brass);
+  color: var(--brass-ink);
 }
 
 .visit-details dd {
@@ -1377,9 +1391,9 @@ a {
 
 .visit-form-card {
   background: var(--ivory-card);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(180, 154, 112, 0.38);
   border-radius: var(--radius-lg);
-  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  padding: clamp(1.85rem, 4vw, 2.65rem);
   box-shadow: var(--shadow-soft);
 }
 
@@ -1604,7 +1618,7 @@ a {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--brass);
+  color: var(--brass-ink);
 }
 
 .detail-badges {
@@ -1633,7 +1647,7 @@ a {
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--brass);
+  color: var(--brass-ink);
 }
 
 .detail-price {
