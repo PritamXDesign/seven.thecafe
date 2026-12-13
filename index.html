@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -196,15 +196,7 @@
           </div>
         </div>
 
-        <div id="menu-sections" class="menu-sections">
-          <!-- Categories & 10 Product Cards rendered from menu-data.js -->
-        </div>
-
-        <p id="menu-empty" class="menu-empty" hidden>
-          No items match this dietary filter. <button type="button" class="reset-link" id="reset-filter-btn">Show all 14 items</button>
-        </p>
-
-        <!-- MEALS Section -->
+        <!-- MEALS Section (Top for higher visibility & orders) -->
         <section class="meals-section" id="cat-meals" data-cat-id="meals" aria-labelledby="meals-heading">
           <div class="category-head">
             <div class="category-head-left">
@@ -330,6 +322,14 @@
             </article>
           </div>
         </section>
+
+        <div id="menu-sections" class="menu-sections">
+          <!-- Categories & 14 Product Cards rendered from menu-data.js -->
+        </div>
+
+        <p id="menu-empty" class="menu-empty" hidden>
+          No items match this dietary filter. <button type="button" class="reset-link" id="reset-filter-btn">Show all 14 items</button>
+        </p>
       </div>
     </section>
 
@@ -585,8 +585,8 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=16"></script>
-  <script src="script.js?v=16"></script>
-  <script src="order-system.js?v=16"></script>
+  <script src="menu-data.js?v=17"></script>
+  <script src="script.js?v=17"></script>
+  <script src="order-system.js?v=17"></script>
 </body>
 </html>

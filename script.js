@@ -167,10 +167,22 @@
 
   function renderCategoryNav() {
     categoryNav.innerHTML = '';
-    data.categories.forEach((cat, idx) => {
+
+    const mealsLink = document.createElement('a');
+    mealsLink.href = '#cat-meals';
+    mealsLink.className = 'cat-link is-active';
+    mealsLink.dataset.catId = 'meals';
+    const mealsNum = document.createElement('span');
+    mealsNum.className = 'cat-link-num';
+    mealsNum.textContent = '★';
+    mealsLink.appendChild(mealsNum);
+    mealsLink.appendChild(document.createTextNode('Meals'));
+    categoryNav.appendChild(mealsLink);
+
+    data.categories.forEach((cat) => {
       const link = document.createElement('a');
       link.href = `#cat-${cat.id}`;
-      link.className = idx === 0 ? 'cat-link is-active' : 'cat-link';
+      link.className = 'cat-link';
       link.dataset.catId = cat.id;
 
       const num = document.createElement('span');
@@ -181,17 +193,6 @@
       link.appendChild(document.createTextNode(cat.name));
       categoryNav.appendChild(link);
     });
-
-    const mealsLink = document.createElement('a');
-    mealsLink.href = '#cat-meals';
-    mealsLink.className = 'cat-link';
-    mealsLink.dataset.catId = 'meals';
-    const mealsNum = document.createElement('span');
-    mealsNum.className = 'cat-link-num';
-    mealsNum.textContent = '07';
-    mealsLink.appendChild(mealsNum);
-    mealsLink.appendChild(document.createTextNode('Meals'));
-    categoryNav.appendChild(mealsLink);
   }
 
   function renderMenuSections() {
