@@ -1,4 +1,13 @@
 (function () {
+  // Subtle sticky header elevation on scroll
+  const siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    const syncHeaderState = () => {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    window.addEventListener('scroll', syncHeaderState, { passive: true });
+    syncHeaderState();
+  }
   // Mobile navigation toggle
   const menuToggle = document.querySelector('.menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
@@ -219,7 +228,7 @@
       head.appendChild(sub);
 
       const grid = document.createElement('div');
-      grid.className = 'product-grid';
+      grid.className = catProducts.length === 1 ? 'product-grid is-single-item' : 'product-grid';
 
       catProducts.forEach((product) => {
         const card = document.createElement('article');
