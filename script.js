@@ -118,7 +118,13 @@
     detailName.textContent = product.name;
     detailTitle.textContent = product.title;
     const priceText = product.price !== null ? `₹${product.price}` : product.priceLabel;
-    detailPrice.textContent = priceText;
+    if (priceText) {
+      detailPrice.textContent = priceText;
+      detailPrice.hidden = false;
+    } else {
+      detailPrice.textContent = '';
+      detailPrice.hidden = true;
+    }
     detailDescription.textContent = product.description;
 
     detailBadges.innerHTML = '';
@@ -260,13 +266,14 @@
         titles.appendChild(h4);
         titles.appendChild(titleP);
 
-        const priceText = product.price !== null ? `₹${product.price}` : product.priceLabel;
-        const price = document.createElement('span');
-        price.className = product.price === null ? 'product-price is-tbd' : 'product-price';
-        price.textContent = priceText;
-
         topRow.appendChild(titles);
-        topRow.appendChild(price);
+        const priceText = product.price !== null ? `₹${product.price}` : product.priceLabel;
+        if (priceText) {
+          const price = document.createElement('span');
+          price.className = 'product-price';
+          price.textContent = priceText;
+          topRow.appendChild(price);
+        }
 
         const desc = document.createElement('p');
         desc.className = 'product-desc';

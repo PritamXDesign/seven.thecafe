@@ -59,7 +59,7 @@ window.SEVEN_MENU_DATA = {
       name: 'BLACK COFFEE',
       title: 'Hot Black Coffee',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description: 'Bold, freshly brewed black coffee with a clean finish.',
       ingredients: ['Coffee', 'Hot water', 'Optional sugar'],
       preparation: [
@@ -80,7 +80,7 @@ window.SEVEN_MENU_DATA = {
       name: 'COLD COFFEE',
       title: 'Classic Cold Coffee',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'Smooth, chilled and creamy coffee, perfect for a refreshing break.',
       ingredients: ['Coffee', 'Chilled milk', 'Sugar', 'Ice cubes'],
@@ -102,7 +102,7 @@ window.SEVEN_MENU_DATA = {
       name: 'MILK COFFEE',
       title: 'Classic Hot Milk Coffee',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'A comforting cup of coffee prepared with milk, delivering a smooth and balanced flavour.',
       ingredients: ['Coffee', 'Milk', 'Sugar', 'Water as required'],
@@ -126,7 +126,7 @@ window.SEVEN_MENU_DATA = {
       name: 'MILK TEA',
       title: 'Classic Indian Milk Tea',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'Traditional Indian chai brewed with milk, tea leaves and aromatic spices.',
       ingredients: [
@@ -154,7 +154,7 @@ window.SEVEN_MENU_DATA = {
       name: 'BLACK TEA',
       title: 'Classic Tea Without Milk',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'A light, refreshing tea brewed without milk, offering a clean tea flavour.',
       ingredients: [
@@ -183,7 +183,7 @@ window.SEVEN_MENU_DATA = {
       name: 'CLASSIC VEG BURGER',
       title: 'Crispy Aloo Tikki Burger',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'A crispy golden potato patty layered with fresh vegetables and creamy sauces in a soft toasted burger bun.',
       ingredients: [
@@ -215,7 +215,7 @@ window.SEVEN_MENU_DATA = {
       name: 'CLASSIC CHICKEN BURGER',
       title: 'Crispy Chicken Patty Burger',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'A juicy chicken burger featuring a crispy chicken patty, fresh vegetables and creamy sauces inside a toasted bun.',
       ingredients: [
@@ -246,7 +246,7 @@ window.SEVEN_MENU_DATA = {
       name: 'CLUB CHICKEN BURGER',
       title: 'Layered Chicken & Cheese Burger',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'A more substantial chicken burger with layered chicken filling, fresh vegetables, cheese and creamy sauces.',
       ingredients: [
@@ -280,7 +280,7 @@ window.SEVEN_MENU_DATA = {
       name: 'CLASSIC VEG SANDWICH',
       title: 'Grilled Potato & Veg Sandwich',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'A golden grilled sandwich filled with seasoned potatoes, fresh vegetables and a flavourful spread.',
       ingredients: [
@@ -312,7 +312,7 @@ window.SEVEN_MENU_DATA = {
       name: 'CLASSIC CHICKEN SANDWICH',
       title: 'Grilled Savoury Chicken Sandwich',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'A grilled sandwich filled with savoury cooked chicken, fresh vegetables and a creamy spread.',
       ingredients: [
@@ -343,7 +343,7 @@ window.SEVEN_MENU_DATA = {
       name: 'CLUB CHICKEN SANDWICH',
       title: 'Triple-Layer Chicken & Cheese Club',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'A generously layered club sandwich featuring chicken, cheese, fresh vegetables and creamy sauces between toasted bread.',
       ingredients: [
@@ -378,7 +378,7 @@ window.SEVEN_MENU_DATA = {
       name: 'CLASSIC CHICKEN HOTDOG',
       title: 'American-Style Chicken Hotdog',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'A classic American-style chicken sausage in a soft toasted bun with sautéed onions, mustard, mayonnaise and tomato ketchup.',
       ingredients: [
@@ -409,7 +409,7 @@ window.SEVEN_MENU_DATA = {
       name: 'CLASSIC FRENCH FRIES',
       title: 'Crispy Golden Fries',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description: 'Golden, crispy potato fries seasoned and served hot.',
       ingredients: ['Potatoes', 'Cooking oil', 'Salt', 'Seasoning'],
       preparation: [
@@ -430,7 +430,7 @@ window.SEVEN_MENU_DATA = {
       name: 'POTATO WEDGES',
       title: 'Seasoned Crispy Potato Wedges',
       price: null,
-      priceLabel: '₹TBD',
+      priceLabel: '',
       description:
         'Chunky potato wedges with a crispy exterior, soft centre and savoury seasoning.',
       ingredients: [
