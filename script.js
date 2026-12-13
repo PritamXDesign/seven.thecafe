@@ -129,6 +129,96 @@
     });
   });
 
+  // Interactive Philosophy Infographic
+  const spotlightCopy = {
+    brews: {
+      kicker: '01–02 · BREWS',
+      text: 'Manual hot black coffee, chilled creamy cold coffee, classic milk coffee, Indian masala chai, and light black tea.',
+    },
+    mains: {
+      kicker: '03–05 · BURGERS, SANDWICHES & HOTDOGS',
+      text: 'Crispy aloo tikki veg burger, chicken & omelette-layered club specials, butter-grilled sandwiches, and classic chicken hotdog.',
+    },
+    sides: {
+      kicker: '06 · GOLDEN SIDES',
+      text: 'Crispy golden French fries and chunky seasoned potato wedges made for sharing.',
+    },
+    meals: {
+      kicker: '3-PICK MEALS · 5% OFF',
+      text: 'Pair any Coffee or Tea + Veg/Chicken Burger or Sandwich + Side to save 5% off combined prices.',
+    },
+  };
+
+  const spotlightBox = document.getElementById('infographic-spotlight');
+  const pillarTriggers = document.querySelectorAll('[data-pillar]');
+  pillarTriggers.forEach((el) => {
+    el.addEventListener('click', () => {
+      const key = el.dataset.pillar;
+      const info = spotlightCopy[key];
+      if (!info || !spotlightBox) return;
+
+      pillarTriggers.forEach((btn) => {
+        const active = btn.dataset.pillar === key;
+        btn.classList.toggle('is-active', active);
+        if (btn.hasAttribute('aria-pressed')) {
+          btn.setAttribute('aria-pressed', String(active));
+        }
+      });
+
+      const kickerEl = spotlightBox.querySelector('.spotlight-kicker');
+      const textEl = spotlightBox.querySelector('p');
+      if (kickerEl) kickerEl.textContent = info.kicker;
+      if (textEl) textEl.textContent = info.text;
+    });
+  });
+
+  // Live Meal Preview Triptych Updater
+  const mealImageMap = {
+    'BLACK COFFEE': 'assets/espresso-pour-over.jpg',
+    'COLD COFFEE': 'assets/cold-coffee.jpg',
+    'MILK COFFEE': 'assets/milk-coffee.jpg',
+    'MILK TEA': 'assets/the-chai-route.jpg',
+    'BLACK TEA': 'assets/jasmine-green-tea.jpg',
+    'CLASSIC VEG BURGER': 'assets/the-pit-stop.jpg',
+    'CLASSIC CHICKEN BURGER': 'assets/chicken-smash-burger.jpg',
+    'CLUB CHICKEN BURGER': 'assets/club-chicken-burger.jpg',
+    'CLASSIC VEG SANDWICH': 'assets/the-green-route.jpg',
+    'CLASSIC CHICKEN SANDWICH': 'assets/classic-chicken-sandwich.jpg',
+    'CLUB CHICKEN SANDWICH': 'assets/the-explorer.jpg',
+    'CLASSIC FRENCH FRIES': 'assets/sea-salt-fries.jpg',
+    'POTATO WEDGES': 'assets/the-trail-mix.jpg',
+  };
+
+  document.querySelectorAll('.meal-select').forEach((select) => {
+    select.addEventListener('change', () => {
+      const card = select.closest('.meal-card');
+      const slot = select.dataset.slot;
+      const img = card ? card.querySelector(`[data-slot-img="${slot}"]`) : null;
+      const nextSrc = mealImageMap[select.value];
+      if (img && nextSrc) {
+        img.src = nextSrc;
+        img.alt = select.value;
+      }
+    });
+  });
+
+  // Interactive Ranchi Vibe Time-Slot Switcher
+  const vibeTabs = document.querySelectorAll('.vibe-tab');
+  const vibeCards = document.querySelectorAll('[data-vibe-card]');
+  vibeTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.vibe;
+      vibeTabs.forEach((t) => {
+        const active = t.dataset.vibe === target;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      vibeCards.forEach((c) => {
+        c.classList.toggle('is-highlighted', c.dataset.vibeCard === target);
+      });
+    });
+  });
+
   // Render Complete Digital Menu from window.SEVEN_MENU_DATA
   const data = window.SEVEN_MENU_DATA;
   if (!data) return;

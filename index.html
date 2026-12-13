@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -91,50 +91,71 @@
       </div>
     </section>
 
-    <!-- Philosophy / Why Seven -->
+    <!-- Philosophy / Why Seven (Interactive Infographic) -->
     <section class="philosophy section-pad" id="philosophy">
       <div class="container philosophy-grid">
-        <div class="philosophy-card">
-          <img
-            src="assets/mark-light.jpg"
-            alt="SEVEN Café 7 mark"
-            class="philosophy-logo"
-            width="220"
-            height="220"
-            loading="lazy"
-          >
-          <p class="philosophy-card-tag">BREWS, BITES &amp; GOOD TIMES.</p>
+        <div class="infographic-stage" aria-label="SEVEN Cafe Launch Infographic">
+          <div class="infographic-ring">
+            <div class="infographic-center">
+              <span class="infographic-big">14</span>
+              <span class="infographic-sub">Signature Recipes</span>
+            </div>
+          </div>
+
+          <div class="infographic-metrics">
+            <button type="button" class="info-stat is-active" data-pillar="brews" aria-pressed="true">
+              <span class="info-stat-val">05</span>
+              <span class="info-stat-lbl">Coffee &amp; Tea</span>
+            </button>
+            <button type="button" class="info-stat" data-pillar="mains" aria-pressed="false">
+              <span class="info-stat-val">07</span>
+              <span class="info-stat-lbl">Burgers, Sandwiches &amp; Dog</span>
+            </button>
+            <button type="button" class="info-stat" data-pillar="sides" aria-pressed="false">
+              <span class="info-stat-val">02</span>
+              <span class="info-stat-lbl">Crispy Sides</span>
+            </button>
+            <button type="button" class="info-stat" data-pillar="meals" aria-pressed="false">
+              <span class="info-stat-val">5%</span>
+              <span class="info-stat-lbl">Off Any 3-Pick Meal</span>
+            </button>
+          </div>
+
+          <div class="infographic-spotlight" id="infographic-spotlight" aria-live="polite">
+            <span class="spotlight-kicker">01–02 · BREWS</span>
+            <p>Manual hot black coffee, chilled creamy cold coffee, classic milk coffee, Indian masala chai, and light black tea.</p>
+          </div>
         </div>
 
         <div class="philosophy-content">
           <p class="editorial-kicker">Why "SEVEN"?</p>
           <h2 class="section-title">Less noise on the menu. More craft in every cup and plate.</h2>
           <p class="body-lg">
-            Instead of an overwhelming menu, we focused on <strong>six honest categories</strong> and <strong>fourteen signature recipes</strong> &mdash; prepared fresh to order with clear vegetarian and non-vegetarian kitchen separation.
+            Instead of an overwhelming menu, we focused on <strong>six honest categories</strong> and <strong>fourteen signature recipes</strong> &mdash; tap any pillar in the infographic to explore how our kitchen works.
           </p>
 
           <div class="pillar-list">
-            <div class="pillar">
+            <button type="button" class="pillar is-active" data-pillar="brews">
               <span class="pillar-num">01–02</span>
               <div>
                 <h3>Coffee &amp; Chai</h3>
-                <p>Manual hot black coffee, creamy cold coffee, and aromatic Indian masala chai.</p>
+                <p>Manual hot black coffee, creamy cold coffee, milk coffee, and aromatic Indian masala chai.</p>
               </div>
-            </div>
-            <div class="pillar">
+            </button>
+            <button type="button" class="pillar" data-pillar="mains">
               <span class="pillar-num">03–05</span>
               <div>
                 <h3>Burgers, Sandwiches &amp; Hotdogs</h3>
-                <p>Homemade aloo tikki, crispy chicken, butter-grilled sandwiches, and classic American chicken hotdog.</p>
+                <p>Homemade aloo tikki, crispy chicken, omelette-layered club specials, and classic American chicken hotdog.</p>
               </div>
-            </div>
-            <div class="pillar">
+            </button>
+            <button type="button" class="pillar" data-pillar="sides">
               <span class="pillar-num">06</span>
               <div>
                 <h3>Golden Sides</h3>
                 <p>Crisp classic French fries and chunky seasoned potato wedges made for sharing.</p>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -185,10 +206,10 @@
           <div class="meals-grid">
             <!-- 01. VEG MEAL -->
             <article class="meal-card meal-card-veg">
-              <div class="meal-triptych" aria-label="Veg Meal preview: Cold Coffee, Classic Veg Burger, and Classic French Fries">
-                <img src="assets/cold-coffee.jpg" alt="Coffee or Tea pick" loading="lazy">
-                <img src="assets/the-pit-stop.jpg" alt="Classic Veg Burger or Sandwich pick" loading="lazy">
-                <img src="assets/sea-salt-fries.jpg" alt="Veg Side pick" loading="lazy">
+              <div class="meal-triptych" data-meal-preview="veg" aria-label="Veg Meal live preview">
+                <img data-slot-img="drink" src="assets/espresso-pour-over.jpg" alt="Selected Coffee or Tea" loading="lazy">
+                <img data-slot-img="main" src="assets/the-pit-stop.jpg" alt="Selected Veg Burger or Sandwich" loading="lazy">
+                <img data-slot-img="side" src="assets/sea-salt-fries.jpg" alt="Selected Veg Side" loading="lazy">
                 <span class="meal-discount-badge">5% OFF</span>
               </div>
 
@@ -241,10 +262,10 @@
 
             <!-- 02. NON-VEG MEAL -->
             <article class="meal-card meal-card-nonveg">
-              <div class="meal-triptych" aria-label="Non-Veg Meal preview: Milk Coffee, Club Chicken Burger, and Potato Wedges">
-                <img src="assets/milk-coffee.jpg" alt="Coffee or Tea pick" loading="lazy">
-                <img src="assets/club-chicken-burger.jpg" alt="Chicken Burger or Sandwich pick" loading="lazy">
-                <img src="assets/the-trail-mix.jpg" alt="Side pick" loading="lazy">
+              <div class="meal-triptych" data-meal-preview="nonveg" aria-label="Non-Veg Meal live preview">
+                <img data-slot-img="drink" src="assets/espresso-pour-over.jpg" alt="Selected Coffee or Tea" loading="lazy">
+                <img data-slot-img="main" src="assets/chicken-smash-burger.jpg" alt="Selected Chicken Burger or Sandwich" loading="lazy">
+                <img data-slot-img="side" src="assets/sea-salt-fries.jpg" alt="Selected Side" loading="lazy">
                 <span class="meal-discount-badge">5% OFF</span>
               </div>
 
@@ -309,31 +330,52 @@
       </div>
     </section>
 
-    <!-- The Space & Ranchi Vibe -->
+    <!-- The Space & Ranchi Vibe (Interactive Timeline Infographic) -->
     <section class="vibe-section section-pad" id="space">
-      <div class="container">
+      <div class="vibe-bg-media" aria-hidden="true">
+        <img src="assets/menu-spread.jpg" alt="" loading="lazy">
+      </div>
+      <div class="container vibe-container">
         <div class="vibe-header">
-          <p class="editorial-kicker">The Ranchi Vibe</p>
-          <h2 class="section-title">Designed for slow mornings, focus hours, and evening catch-ups.</h2>
+          <p class="editorial-kicker">The Ranchi Vibe &middot; 2 PM – 10 PM</p>
+          <h2 class="section-title">Designed for slow afternoons, focus hours, and evening catch-ups.</h2>
+        </div>
+
+        <div class="vibe-timeline" role="tablist" aria-label="Ranchi Cafe Time Slots">
+          <button type="button" class="vibe-tab is-active" data-vibe="afternoon" role="tab" aria-selected="true">
+            <span class="vibe-time">2:00 PM – 5:00 PM</span>
+            <strong>Focus &amp; First Pour</strong>
+          </button>
+          <button type="button" class="vibe-tab" data-vibe="sunset" role="tab" aria-selected="false">
+            <span class="vibe-time">5:00 PM – 7:30 PM</span>
+            <strong>Chai &amp; Golden Hour</strong>
+          </button>
+          <button type="button" class="vibe-tab" data-vibe="evening" role="tab" aria-selected="false">
+            <span class="vibe-time">7:30 PM – 10:00 PM</span>
+            <strong>Late Bites &amp; Hangout</strong>
+          </button>
         </div>
 
         <div class="vibe-grid">
-          <div class="vibe-card vibe-forest">
+          <div class="vibe-card vibe-forest is-highlighted" data-vibe-card="afternoon">
             <span class="vibe-kicker">01 / Work &amp; Study</span>
             <h3>Power Outlets &amp; Fast Wi-Fi</h3>
             <p>Quiet corners with natural daylight, comfortable seating, and reliable Wi-Fi for Ranchi's creators and students.</p>
+            <span class="vibe-pairing">Best pairing: Black Coffee or Cold Coffee</span>
           </div>
 
-          <div class="vibe-card vibe-charcoal">
+          <div class="vibe-card vibe-charcoal" data-vibe-card="sunset">
             <span class="vibe-kicker">02 / Fresh Kitchen</span>
             <h3>Distinct Veg &amp; Non-Veg Prep</h3>
             <p>Dedicated preparation for our potato-based veg classics and chicken signatures so every group orders comfortably.</p>
+            <span class="vibe-pairing">Best pairing: Milk Tea + Classic Veg Sandwich</span>
           </div>
 
-          <div class="vibe-card vibe-brass">
+          <div class="vibe-card vibe-brass" data-vibe-card="evening">
             <span class="vibe-kicker">03 / Evening Hangout</span>
             <h3>Warm Music &amp; Late Pours</h3>
             <p>Open 2 PM to 10 PM for afternoon cold coffees, evening masala chai rounds, and shared baskets of fries &amp; wedges.</p>
+            <span class="vibe-pairing">Best pairing: Veg / Non-Veg Meal (5% OFF)</span>
           </div>
         </div>
       </div>
@@ -341,6 +383,9 @@
 
     <!-- Visit & Opening List -->
     <section class="visit-section section-pad" id="visit">
+      <div class="visit-bg-media" aria-hidden="true">
+        <img src="assets/hero-cafe.jpg" alt="" loading="lazy">
+      </div>
       <div class="container visit-grid">
         <div class="visit-info">
           <p class="editorial-kicker">Opening Soon</p>
@@ -367,8 +412,8 @@
 
         <div class="visit-form-card">
           <div class="form-card-head">
-            <img src="assets/mark-light.jpg" alt="" width="40" height="40">
             <div>
+              <p class="editorial-kicker">RANCHI LAUNCH VIP</p>
               <h3>Get on the Opening List</h3>
               <p>Be the first in Ranchi to know when our doors open.</p>
             </div>
@@ -500,7 +545,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=19"></script>
-  <script src="script.js?v=19"></script>
+  <script src="menu-data.js?v=20"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>
