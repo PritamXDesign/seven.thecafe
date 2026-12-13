@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -160,12 +160,14 @@
           </nav>
 
           <div class="diet-filter" role="group" aria-label="Filter by dietary preference">
-            <button type="button" class="diet-btn is-active" data-diet="all">All</button>
-            <button type="button" class="diet-btn" data-diet="veg">
-              <span class="diet-dot veg" aria-hidden="true"></span>Vegetarian
+            <button type="button" class="diet-btn is-active" data-diet="all" aria-label="All items" aria-pressed="true" title="All">
+              <span class="diet-dot all" aria-hidden="true"></span>
             </button>
-            <button type="button" class="diet-btn" data-diet="non-veg">
-              <span class="diet-dot non-veg" aria-hidden="true"></span>Non-vegetarian
+            <button type="button" class="diet-btn" data-diet="veg" aria-label="Vegetarian items" aria-pressed="false" title="Vegetarian">
+              <span class="diet-dot veg" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="diet-btn" data-diet="non-veg" aria-label="Non-vegetarian items" aria-pressed="false" title="Non-vegetarian">
+              <span class="diet-dot non-veg" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -450,7 +452,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=7"></script>
-  <script src="script.js?v=7"></script>
+  <script src="menu-data.js?v=8"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

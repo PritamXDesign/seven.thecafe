@@ -351,8 +351,12 @@
 
   dietButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      dietButtons.forEach((b) => b.classList.remove('is-active'));
+      dietButtons.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
       activeDiet = btn.dataset.diet || 'all';
       applyDietFilter();
     });
@@ -362,7 +366,9 @@
     resetFilterBtn.addEventListener('click', () => {
       activeDiet = 'all';
       dietButtons.forEach((b) => {
-        b.classList.toggle('is-active', b.dataset.diet === 'all');
+        const isAll = b.dataset.diet === 'all';
+        b.classList.toggle('is-active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
       });
       applyDietFilter();
     });
