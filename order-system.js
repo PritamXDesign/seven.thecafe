@@ -63,6 +63,9 @@
   const orderTableInput = document.getElementById('order-table-input');
   const orderNoteInput = document.getElementById('order-note-input');
   const orderFeedback = document.getElementById('order-form-feedback');
+  const heroOrderBtn = document.getElementById('hero-order-btn');
+  const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+  const paymentUpiHint = document.getElementById('payment-upi-hint');
   const orderEmailInput = document.getElementById('order-email-input');
   const sendOtpBtn = document.getElementById('send-email-otp-btn');
   const emailVerifyHint = document.getElementById('email-verify-hint');
@@ -502,13 +505,14 @@
     }
   }
 
-  function placeOrder(tableOrName, note, email) {
+  function placeOrder(tableOrName, note, email, paymentMethod) {
     const now = Date.now();
     const newOrder = {
       code: generateOrderCode(),
       table: tableOrName,
       note: note,
       email: email,
+      paymentMethod: paymentMethod || 'Cash',
       items: cart.map((c) => ({ ...c })),
       stageIndex: 0,
       createdAt: now,
@@ -602,8 +606,8 @@
       const codeLabel = document.createElement('span');
       codeLabel.className = 'tracker-kicker';
       codeLabel.textContent = `ORDER CODE · ${order.table} · ${formatTime(order.createdAt)}${
-        order.email ? ` · ${order.email}` : ''
-      }`;
+        order.paymentMethod ? ` · ${order.paymentMethod}` : ''
+      }${order.email ? ` · ${order.email}` : ''}`;
       const codeVal = document.createElement('h4');
       codeVal.className = 'tracker-code';
       codeVal.textContent = order.code;
@@ -792,6 +796,26 @@
     });
   }
 
+  if (heroOrderBtn) {
+    heroOrderBtn.addEventListener('click', () => {
+      if (!isCafeMode) {
+        enableCafeMode(`Connected to ${SEVEN_CAFE_CONFIG.wifiName} (Cafe Order Mode)`);
+      }
+      const menuSection = document.getElementById('menu');
+      if (menuSection) {
+        menuSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  paymentRadios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (paymentUpiHint) {
+        paymentUpiHint.hidden = radio.value !== 'UPI';
+      }
+    });
+  });
+
   if (orderForm) {
     orderForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -804,6 +828,8 @@
       }
       const table = orderTableInput ? orderTableInput.value.trim() : '';
       const note = orderNoteInput ? orderNoteInput.value.trim() : '';
+      const selectedPayment =
+        document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Cash';
       if (!table) {
         if (orderFeedback) {
           orderFeedback.textContent = 'Please enter your table number or pickup name.';
@@ -811,8 +837,9 @@
         }
         return;
       }
-      placeOrder(table, note, verifiedEmail);
+      placeOrder(table, note, verifiedEmail, selectedPayment);
       orderForm.reset();
+      if (paymentUpiHint) paymentUpiHint.hidden = true;
       syncVerificationUI();
     });
   }

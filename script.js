@@ -27,6 +27,60 @@
     });
   }
 
+  // Instant Hero -> Next Section on first scroll or touch swipe/tap on Hero
+  const heroSection = document.querySelector('.hero');
+  const nextAfterHero = document.getElementById('philosophy');
+  if (heroSection && nextAfterHero) {
+    let heroJumped = false;
+    let touchStartY = 0;
+
+    const jumpToNextSection = () => {
+      if (heroJumped || window.scrollY > heroSection.offsetHeight * 0.4) return;
+      heroJumped = true;
+      nextAfterHero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (window.scrollY <= 10) heroJumped = false;
+      },
+      { passive: true }
+    );
+
+    heroSection.addEventListener(
+      'wheel',
+      (e) => {
+        if (e.deltaY > 12 && window.scrollY < 40) {
+          e.preventDefault();
+          jumpToNextSection();
+        }
+      },
+      { passive: false }
+    );
+
+    heroSection.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartY = e.touches[0] ? e.touches[0].clientY : 0;
+      },
+      { passive: true }
+    );
+
+    heroSection.addEventListener(
+      'touchend',
+      (e) => {
+        if (e.target.closest('a, button')) return;
+        const endY = e.changedTouches[0] ? e.changedTouches[0].clientY : touchStartY;
+        const delta = touchStartY - endY;
+        if (delta > 18 || Math.abs(delta) < 8) {
+          jumpToNextSection();
+        }
+      },
+      { passive: true }
+    );
+  }
+
   // Opening List RSVP Dialog & Forms
   const rsvpDialog = document.getElementById('rsvp-dialog');
   document.querySelectorAll('[data-open-modal]').forEach((btn) => {
