@@ -162,6 +162,17 @@
       link.appendChild(document.createTextNode(cat.name));
       categoryNav.appendChild(link);
     });
+
+    const mealsLink = document.createElement('a');
+    mealsLink.href = '#cat-meals';
+    mealsLink.className = 'cat-link';
+    mealsLink.dataset.catId = 'meals';
+    const mealsNum = document.createElement('span');
+    mealsNum.className = 'cat-link-num';
+    mealsNum.textContent = '07';
+    mealsLink.appendChild(mealsNum);
+    mealsLink.appendChild(document.createTextNode('Meals'));
+    categoryNav.appendChild(mealsLink);
   }
 
   function renderMenuSections() {
@@ -375,7 +386,7 @@
 
   function setupScrollSpy() {
     const links = document.querySelectorAll('.cat-link');
-    const sections = document.querySelectorAll('.category-section');
+    const sections = document.querySelectorAll('.category-section, .meals-section');
     const cards = document.querySelectorAll('.product-card');
 
     if (!('IntersectionObserver' in window)) {
