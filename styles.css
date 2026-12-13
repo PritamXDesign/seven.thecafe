@@ -32,7 +32,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 152px;
   scroll-snap-type: y proximity;
 }
 
@@ -53,8 +53,15 @@ body {
   font-family: var(--font-body);
   background-color: var(--ivory);
   color: var(--charcoal);
-  line-height: 1.6;
+  line-height: 1.68;
+  letter-spacing: 0.012em;
   -webkit-font-smoothing: antialiased;
+}
+
+strong,
+b {
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 img {
@@ -358,7 +365,8 @@ a {
 .hero-stats dt {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: clamp(0.95rem, 3.6vw, 1.2rem);
+  white-space: nowrap;
   color: var(--yellow);
 }
 
@@ -379,27 +387,28 @@ a {
 
 .hero-frame > img {
   width: 100%;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 4 / 4.2;
   object-fit: cover;
+  object-position: center 35%;
 }
 
 .floating-badge {
   position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 1rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.8rem 1rem;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
   background: rgba(24, 60, 50, 0.94);
   border: 1px solid var(--border-brass);
   border-radius: var(--radius-md);
 }
 
 .badge-mark {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   object-fit: cover;
   flex-shrink: 0;
@@ -408,13 +417,13 @@ a {
 .floating-badge strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   color: var(--white);
 }
 
 .floating-badge span {
-  font-size: 0.8rem;
-  color: rgba(242, 239, 229, 0.8);
+  font-size: 0.76rem;
+  color: rgba(242, 239, 229, 0.84);
 }
 
 /* Typography Helpers */
@@ -529,6 +538,8 @@ a {
 .pillar p {
   margin: 0;
   font-size: 0.9rem;
+  line-height: 1.65;
+  letter-spacing: 0.012em;
   color: var(--muted);
 }
 
@@ -581,6 +592,17 @@ a {
   overflow-x: auto;
   scrollbar-width: none;
   max-width: 100%;
+  padding-right: 1.25rem;
+  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
+  mask-image: linear-gradient(to right, #000 90%, transparent);
+}
+
+@media (min-width: 860px) {
+  .category-nav {
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 .category-nav::-webkit-scrollbar {
@@ -668,6 +690,16 @@ a {
   gap: 1.5rem;
 }
 
+.category-section {
+  scroll-margin-top: 196px;
+}
+
+@media (min-width: 860px) {
+  .category-section {
+    scroll-margin-top: 156px;
+  }
+}
+
 .category-section[hidden] {
   display: none;
 }
@@ -725,12 +757,11 @@ a {
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
-  min-height: calc(100svh - 170px);
   scroll-snap-align: start;
-  scroll-margin-top: 150px;
-  opacity: 0.65;
-  transform: translateY(16px);
-  transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  scroll-margin-top: 196px;
+  opacity: 0.92;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .product-card.is-in-view {
@@ -742,10 +773,11 @@ a {
 
 @media (min-width: 860px) {
   .product-card {
-    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-columns: 1.24fr 0.76fr;
     align-items: stretch;
-    height: calc(100svh - 170px);
-    min-height: 520px;
+    height: min(560px, calc(100svh - 172px));
+    min-height: 480px;
+    scroll-margin-top: 156px;
   }
 }
 
@@ -757,12 +789,13 @@ a {
   position: relative;
   background: var(--ivory);
   overflow: hidden;
-  min-height: 260px;
+  aspect-ratio: 4 / 3;
 }
 
 @media (min-width: 860px) {
   .product-media {
-    min-height: 100%;
+    aspect-ratio: auto;
+    height: 100%;
   }
 }
 
@@ -770,7 +803,12 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.45s ease;
+}
+
+.product-card[data-product-id="the-long-haul"] .product-media img {
+  object-position: center 72%;
 }
 
 .product-card:hover .product-media img {
@@ -970,11 +1008,12 @@ a {
 .vibe-section {
   background: var(--white);
   border-top: 1px solid var(--border);
+  padding-block: clamp(3rem, 5vw, 4.25rem);
 }
 
 .vibe-header {
-  max-width: 660px;
-  margin-bottom: 2.25rem;
+  max-width: 760px;
+  margin-bottom: 2rem;
 }
 
 .vibe-grid {
@@ -1029,7 +1068,9 @@ a {
 .vibe-card p {
   margin: 0;
   font-size: 0.92rem;
-  color: rgba(242, 239, 229, 0.86);
+  line-height: 1.68;
+  letter-spacing: 0.012em;
+  color: rgba(242, 239, 229, 0.88);
 }
 
 /* Visit & Opening List */
@@ -1076,6 +1117,7 @@ a {
 
 .visit-details dd {
   margin: 0.25rem 0 0;
+  font-family: var(--font-display);
   font-weight: 600;
   color: var(--charcoal);
 }

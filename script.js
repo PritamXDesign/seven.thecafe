@@ -208,6 +208,7 @@
         const card = document.createElement('article');
         card.className = 'product-card';
         card.dataset.diet = product.isVeg ? 'veg' : 'non-veg';
+        card.dataset.productId = product.id;
 
         const media = document.createElement('div');
         media.className = 'product-media';
@@ -385,7 +386,7 @@
           }
         });
       },
-      { rootMargin: '-25% 0px -65% 0px' }
+      { rootMargin: '-18% 0px -68% 0px' }
     );
 
     sections.forEach((sec) => sectionObserver.observe(sec));
@@ -393,10 +394,12 @@
     const cardObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in-view');
+          }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.08 }
     );
 
     cards.forEach((card) => cardObserver.observe(card));
