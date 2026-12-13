@@ -407,4 +407,5 @@
   renderCategoryNav();
   renderMenuSections();
   setupScrollSpy();
+  document.dispatchEvent(new CustomEvent('seven:menu-rendered'));
 })();
