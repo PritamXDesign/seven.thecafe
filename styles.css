@@ -884,12 +884,29 @@ a {
   flex-shrink: 0;
 }
 
+.product-price.is-tbd {
+  background: var(--ivory);
+  color: var(--brass);
+  border: 1px solid var(--border-brass);
+}
+
 .product-desc {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--muted);
-  line-height: 1.65;
+  line-height: 1.62;
   max-width: 48ch;
+}
+
+.product-ingredients-line {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--charcoal);
+  line-height: 1.55;
+}
+
+.product-ingredients-line strong {
+  color: var(--forest);
 }
 
 .product-meta-row {

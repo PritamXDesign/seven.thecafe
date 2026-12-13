@@ -117,7 +117,8 @@
     detailNumber.textContent = `ITEM ${product.number}`;
     detailName.textContent = product.name;
     detailTitle.textContent = product.title;
-    detailPrice.textContent = `${product.currency}${product.price}`;
+    const priceText = product.price !== null ? `₹${product.price}` : product.priceLabel;
+    detailPrice.textContent = priceText;
     detailDescription.textContent = product.description;
 
     detailBadges.innerHTML = '';
@@ -125,7 +126,6 @@
     if (product.temperature) {
       detailBadges.appendChild(createBadge(product.temperature, 'is-temp'));
     }
-    detailBadges.appendChild(createBadge(product.serving));
 
     detailIngredients.innerHTML = '';
     product.ingredients.forEach((item) => {
@@ -249,9 +249,10 @@
         titles.appendChild(h4);
         titles.appendChild(titleP);
 
+        const priceText = product.price !== null ? `₹${product.price}` : product.priceLabel;
         const price = document.createElement('span');
-        price.className = 'product-price';
-        price.textContent = `${product.currency}${product.price}`;
+        price.className = product.price === null ? 'product-price is-tbd' : 'product-price';
+        price.textContent = priceText;
 
         topRow.appendChild(titles);
         topRow.appendChild(price);
@@ -260,6 +261,13 @@
         desc.className = 'product-desc';
         desc.textContent = product.description;
 
+        const ingLine = document.createElement('p');
+        ingLine.className = 'product-ingredients-line';
+        const ingLabel = document.createElement('strong');
+        ingLabel.textContent = 'Ingredients: ';
+        ingLine.appendChild(ingLabel);
+        ingLine.appendChild(document.createTextNode(product.ingredients.join(' · ')));
+
         const metaRow = document.createElement('div');
         metaRow.className = 'product-meta-row';
 
@@ -267,7 +275,6 @@
         if (product.temperature) {
           metaRow.appendChild(createBadge(product.temperature, 'is-temp'));
         }
-        metaRow.appendChild(createBadge(product.serving));
 
         const detailBtn = document.createElement('button');
         detailBtn.type = 'button';
@@ -311,6 +318,7 @@
         body.appendChild(catKicker);
         body.appendChild(topRow);
         body.appendChild(desc);
+        body.appendChild(ingLine);
         body.appendChild(metaRow);
         body.appendChild(stepNav);
 
