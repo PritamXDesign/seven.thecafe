@@ -478,10 +478,10 @@ a {
 
   .floating-badge {
     left: auto;
-    right: clamp(1.5rem, 4vw, 3.5rem);
-    bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+    right: max(5vw, calc((100vw - 1200px) / 2));
+    bottom: clamp(1.5rem, 3vw, 2.25rem);
     z-index: 2;
-    max-width: 360px;
+    max-width: min(360px, 88vw);
   }
 }
 
