@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -235,11 +235,34 @@
                   </span>
                 </div>
 
-                <ul class="meal-picks">
-                  <li>Choose any <strong>1 Coffee or Tea</strong></li>
-                  <li>Choose any <strong>1 Veg Burger or Sandwich</strong></li>
-                  <li>Choose any <strong>1 Veg Side</strong></li>
-                </ul>
+                <div class="meal-picks-builder">
+                  <label class="meal-pick-field">
+                    <span>1. Coffee or Tea</span>
+                    <select class="meal-select" data-meal="veg" data-slot="drink" aria-label="Veg Meal Coffee or Tea">
+                      <option value="BLACK COFFEE">01. BLACK COFFEE (Hot)</option>
+                      <option value="COLD COFFEE">02. COLD COFFEE (Cold)</option>
+                      <option value="MILK COFFEE">03. MILK COFFEE (Hot)</option>
+                      <option value="MILK TEA">04. MILK TEA (Hot)</option>
+                      <option value="BLACK TEA">05. BLACK TEA (Hot)</option>
+                    </select>
+                  </label>
+
+                  <label class="meal-pick-field">
+                    <span>2. Veg Burger or Sandwich</span>
+                    <select class="meal-select" data-meal="veg" data-slot="main" aria-label="Veg Meal Burger or Sandwich">
+                      <option value="CLASSIC VEG BURGER">06. CLASSIC VEG BURGER</option>
+                      <option value="CLASSIC VEG SANDWICH">09. CLASSIC VEG SANDWICH</option>
+                    </select>
+                  </label>
+
+                  <label class="meal-pick-field">
+                    <span>3. Veg Side</span>
+                    <select class="meal-select" data-meal="veg" data-slot="side" aria-label="Veg Meal Side">
+                      <option value="CLASSIC FRENCH FRIES">13. CLASSIC FRENCH FRIES</option>
+                      <option value="POTATO WEDGES">14. POTATO WEDGES</option>
+                    </select>
+                  </label>
+                </div>
 
                 <div class="meal-footer">
                   <span class="meal-offer-pill">5% OFF</span>
@@ -268,11 +291,36 @@
                   </span>
                 </div>
 
-                <ul class="meal-picks">
-                  <li>Choose any <strong>1 Coffee or Tea</strong></li>
-                  <li>Choose any <strong>1 Chicken Burger or Sandwich</strong></li>
-                  <li>Choose any <strong>1 Side</strong></li>
-                </ul>
+                <div class="meal-picks-builder">
+                  <label class="meal-pick-field">
+                    <span>1. Coffee or Tea</span>
+                    <select class="meal-select" data-meal="nonveg" data-slot="drink" aria-label="Non-Veg Meal Coffee or Tea">
+                      <option value="BLACK COFFEE">01. BLACK COFFEE (Hot)</option>
+                      <option value="COLD COFFEE">02. COLD COFFEE (Cold)</option>
+                      <option value="MILK COFFEE">03. MILK COFFEE (Hot)</option>
+                      <option value="MILK TEA">04. MILK TEA (Hot)</option>
+                      <option value="BLACK TEA">05. BLACK TEA (Hot)</option>
+                    </select>
+                  </label>
+
+                  <label class="meal-pick-field">
+                    <span>2. Chicken Burger or Sandwich</span>
+                    <select class="meal-select" data-meal="nonveg" data-slot="main" aria-label="Non-Veg Meal Burger or Sandwich">
+                      <option value="CLASSIC CHICKEN BURGER">07. CLASSIC CHICKEN BURGER</option>
+                      <option value="CLUB CHICKEN BURGER">08. CLUB CHICKEN BURGER</option>
+                      <option value="CLASSIC CHICKEN SANDWICH">10. CLASSIC CHICKEN SANDWICH</option>
+                      <option value="CLUB CHICKEN SANDWICH">11. CLUB CHICKEN SANDWICH</option>
+                    </select>
+                  </label>
+
+                  <label class="meal-pick-field">
+                    <span>3. Side</span>
+                    <select class="meal-select" data-meal="nonveg" data-slot="side" aria-label="Non-Veg Meal Side">
+                      <option value="CLASSIC FRENCH FRIES">13. CLASSIC FRENCH FRIES</option>
+                      <option value="POTATO WEDGES">14. POTATO WEDGES</option>
+                    </select>
+                  </label>
+                </div>
 
                 <div class="meal-footer">
                   <span class="meal-offer-pill">5% OFF</span>
@@ -537,8 +585,8 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=14"></script>
-  <script src="script.js?v=14"></script>
-  <script src="order-system.js?v=14"></script>
+  <script src="menu-data.js?v=15"></script>
+  <script src="script.js?v=15"></script>
+  <script src="order-system.js?v=15"></script>
 </body>
 </html>

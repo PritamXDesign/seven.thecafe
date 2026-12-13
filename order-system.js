@@ -286,20 +286,18 @@
       });
     });
 
-    // Meal Cards (Veg Meal & Non-Veg Meal)
+    // Meal Cards (Veg Meal & Non-Veg Meal) with live selected picks
     const mealDefs = [
       {
         selector: '.meal-card-veg',
-        id: 'veg-meal',
+        baseId: 'veg-meal',
         name: 'VEG MEAL (5% OFF)',
-        title: '1 Coffee/Tea + 1 Veg Burger/Sandwich + 1 Veg Side',
         isVeg: true,
       },
       {
         selector: '.meal-card-nonveg',
-        id: 'nonveg-meal',
+        baseId: 'nonveg-meal',
         name: 'NON-VEG MEAL (5% OFF)',
-        title: '1 Coffee/Tea + 1 Chicken Burger/Sandwich + 1 Side',
         isVeg: false,
       },
     ];
@@ -309,6 +307,26 @@
       if (!card) return;
       const footer = card.querySelector('.meal-footer');
       if (!footer) return;
+
+      const getMealItem = () => {
+        const drink = card.querySelector('[data-slot="drink"]')?.value || '';
+        const main = card.querySelector('[data-slot="main"]')?.value || '';
+        const side = card.querySelector('[data-slot="side"]')?.value || '';
+        const comboKey = `${drink}|${main}|${side}`.toLowerCase().replace(/\s+/g, '-');
+        return {
+          id: `${meal.baseId}:${comboKey}`,
+          name: meal.name,
+          title: `${drink} + ${main} + ${side}`,
+          isVeg: meal.isVeg,
+        };
+      };
+
+      card.querySelectorAll('.meal-select').forEach((sel) => {
+        if (!sel.dataset.boundMealSync) {
+          sel.dataset.boundMealSync = '1';
+          sel.addEventListener('change', () => syncCardOrderButtons());
+        }
+      });
 
       let ctrl = footer.querySelector('.order-btn-wrap');
       if (!isCafeMode) {
@@ -322,7 +340,7 @@
         footer.appendChild(ctrl);
       }
 
-      renderOrderControl(ctrl, meal);
+      renderOrderControl(ctrl, getMealItem());
     });
   }
 
