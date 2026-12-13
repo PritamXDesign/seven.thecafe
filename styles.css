@@ -33,7 +33,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 152px;
-  scroll-snap-type: y proximity;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -280,7 +279,6 @@ a {
   align-items: center;
   padding-block: clamp(2.5rem, 5vw, 4rem);
   border-bottom: 1px solid var(--border-brass);
-  scroll-snap-align: start;
 }
 
 .hero-grid {
@@ -509,7 +507,6 @@ a {
   min-height: calc(100svh - 76px);
   display: flex;
   align-items: center;
-  scroll-snap-align: start;
 }
 
 .philosophy-grid {
@@ -806,18 +803,8 @@ a {
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
-  scroll-snap-align: start;
   scroll-margin-top: 196px;
-  opacity: 0.92;
-  transform: translateY(10px);
-  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.product-card.is-in-view {
-  opacity: 1;
-  transform: translateY(0);
-  border-color: rgba(24, 60, 50, 0.24);
-  box-shadow: 0 18px 42px rgba(24, 60, 50, 0.09);
+  box-shadow: 0 14px 32px rgba(24, 60, 50, 0.07);
 }
 
 @media (min-width: 860px) {
@@ -1318,7 +1305,6 @@ a {
   min-height: calc(100svh - 76px);
   display: flex;
   align-items: center;
-  scroll-snap-align: start;
 }
 
 .visit-grid {

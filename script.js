@@ -302,43 +302,11 @@
 
         metaRow.appendChild(detailBtn);
 
-        const stepNav = document.createElement('div');
-        stepNav.className = 'product-step-nav';
-
-        const stepCounter = document.createElement('span');
-        stepCounter.className = 'step-counter';
-        stepCounter.textContent = `${product.number} / ${String(data.products.length).padStart(2, '0')}`;
-
-        const nextBtn = document.createElement('button');
-        nextBtn.type = 'button';
-        nextBtn.className = 'step-next-btn';
-        const isLast = Number(product.number) === data.products.length;
-        nextBtn.textContent = isLast ? 'To Ranchi Vibe ↓' : 'Next Item ↓';
-        nextBtn.addEventListener('click', () => {
-          if (isLast) {
-            const spaceSec = document.getElementById('space');
-            if (spaceSec) spaceSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return;
-          }
-          const visibleCards = Array.from(document.querySelectorAll('.product-card:not([hidden])'));
-          const idx = visibleCards.indexOf(card);
-          if (idx >= 0 && idx + 1 < visibleCards.length) {
-            visibleCards[idx + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            const spaceSec = document.getElementById('space');
-            if (spaceSec) spaceSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-
-        stepNav.appendChild(stepCounter);
-        stepNav.appendChild(nextBtn);
-
         body.appendChild(catKicker);
         body.appendChild(topRow);
         body.appendChild(desc);
         body.appendChild(ingLine);
         body.appendChild(metaRow);
-        body.appendChild(stepNav);
 
         card.appendChild(media);
         card.appendChild(body);
@@ -394,12 +362,8 @@
   function setupScrollSpy() {
     const links = document.querySelectorAll('.cat-link');
     const sections = document.querySelectorAll('.category-section, .meals-section');
-    const cards = document.querySelectorAll('.product-card');
 
-    if (!('IntersectionObserver' in window)) {
-      cards.forEach((c) => c.classList.add('is-in-view'));
-      return;
-    }
+    if (!('IntersectionObserver' in window)) return;
 
     const sectionObserver = new IntersectionObserver(
       (entries) => {
@@ -416,19 +380,6 @@
     );
 
     sections.forEach((sec) => sectionObserver.observe(sec));
-
-    const cardObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in-view');
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-
-    cards.forEach((card) => cardObserver.observe(card));
   }
 
   if (dialogCloseBtn && productDialog) {
