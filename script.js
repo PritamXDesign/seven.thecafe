@@ -219,15 +219,17 @@
     });
   });
 
-  // Render Modern Horizontal Editorial Menu from window.SEVEN_MENU_DATA
+  // Render Grouped Modern Menu (Beverages / Food / Sides) + Shortlist Retention UX
   const data = window.SEVEN_MENU_DATA;
   if (!data) return;
 
-  const categoryNav = document.getElementById('category-nav');
   const menuSections = document.getElementById('menu-sections');
   const menuEmpty = document.getElementById('menu-empty');
   const resetFilterBtn = document.getElementById('reset-filter-btn');
-  const dietButtons = document.querySelectorAll('.diet-btn');
+  const groupPills = document.querySelectorAll('.group-pill');
+  const vegOnlyBtn = document.getElementById('veg-only-btn');
+  const savedCountPill = document.getElementById('saved-count-pill');
+  const savedCountNum = document.getElementById('saved-count-num');
 
   // Product Detail Dialog
   const productDialog = document.getElementById('product-dialog');
@@ -242,7 +244,69 @@
   const detailIngredients = document.getElementById('detail-ingredients');
   const detailPreparation = document.getElementById('detail-preparation');
 
-  let activeDiet = 'all';
+  const STORAGE_SAVED_KEY = 'seven_cafe_saved_picks_v1';
+  let activeGroup = 'all';
+  let vegOnly = false;
+  let savedIds = [];
+  try {
+    savedIds = JSON.parse(localStorage.getItem(STORAGE_SAVED_KEY) || '[]');
+  } catch {
+    savedIds = [];
+  }
+
+  const MENU_GROUPS = [
+    {
+      id: 'bev',
+      tag: 'BEV',
+      title: 'Beverages',
+      subtitle: 'Handcrafted hot & cold brews to start or slow down.',
+      categories: ['coffee', 'tea'],
+    },
+    {
+      id: 'food',
+      tag: 'FOOD',
+      title: 'Food',
+      subtitle: 'Freshly grilled, toasted & stacked to order.',
+      categories: ['burgers', 'sandwiches', 'hotdogs'],
+    },
+    {
+      id: 'sides',
+      tag: 'SIDES',
+      title: 'Sides',
+      subtitle: 'Crisp golden companions made for sharing.',
+      categories: ['sides'],
+    },
+  ];
+
+  function getGroupForCategory(catId) {
+    if (catId === 'coffee' || catId === 'tea') return 'bev';
+    if (catId === 'sides') return 'sides';
+    return 'food';
+  }
+
+  function syncSavedCounter() {
+    if (!savedCountPill || !savedCountNum) return;
+    savedCountPill.hidden = savedIds.length === 0;
+    savedCountNum.textContent = String(savedIds.length);
+  }
+
+  function toggleSavedItem(id, btn) {
+    if (savedIds.includes(id)) {
+      savedIds = savedIds.filter((x) => x !== id);
+    } else {
+      savedIds.push(id);
+    }
+    try {
+      localStorage.setItem(STORAGE_SAVED_KEY, JSON.stringify(savedIds));
+    } catch {
+      // Ignore storage errors
+    }
+    const isSaved = savedIds.includes(id);
+    btn.classList.toggle('is-saved', isSaved);
+    btn.setAttribute('aria-pressed', String(isSaved));
+    btn.textContent = isSaved ? '★ Saved' : '☆ Save';
+    syncSavedCounter();
+  }
 
   function createDietPill(product) {
     const span = document.createElement('span');
@@ -267,7 +331,7 @@
 
     detailImage.src = product.image;
     detailImage.alt = product.imageAlt;
-    detailNumber.textContent = `ITEM ${product.number}`;
+    detailNumber.textContent = `${getGroupForCategory(product.categoryId).toUpperCase()}`;
     detailName.textContent = product.name;
     detailTitle.textContent = product.title;
     const priceText = product.price !== null ? `₹${product.price}` : product.priceLabel;
@@ -305,53 +369,51 @@
     }
   }
 
-  function renderCategoryNav() {
-    if (!categoryNav) return;
-    categoryNav.innerHTML = '';
-
-    const mealsLink = document.createElement('a');
-    mealsLink.href = '#cat-meals';
-    mealsLink.className = 'cat-link is-active';
-    mealsLink.dataset.catId = 'meals';
-    mealsLink.textContent = 'Meals';
-    categoryNav.appendChild(mealsLink);
-
-    data.categories.forEach((cat) => {
-      const link = document.createElement('a');
-      link.href = `#menu-sections`;
-      link.className = 'cat-link';
-      link.dataset.catId = cat.id;
-      link.textContent = cat.name;
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const firstMatch = menuSections.querySelector(
-          `.modern-menu-card[data-category-id="${cat.id}"]:not([hidden])`
-        );
-        if (firstMatch) {
-          firstMatch.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        document.querySelectorAll('.cat-link').forEach((l) => {
-          l.classList.toggle('is-active', l.dataset.catId === cat.id);
-        });
-      });
-      categoryNav.appendChild(link);
-    });
-  }
-
   function renderMenuSections() {
     menuSections.innerHTML = '';
 
-    const grid = document.createElement('div');
-    grid.className = 'modern-menu-grid';
+    MENU_GROUPS.forEach((group) => {
+      const groupProducts = data.products.filter(
+        (p) => p.available && group.categories.includes(p.categoryId)
+      );
 
-    data.products
-      .filter((p) => p.available)
-      .forEach((product) => {
+      const chapter = document.createElement('section');
+      chapter.className = 'menu-group-chapter';
+      chapter.dataset.groupId = group.id;
+
+      const head = document.createElement('div');
+      head.className = 'group-chapter-head';
+
+      const headLeft = document.createElement('div');
+      headLeft.className = 'group-chapter-left';
+
+      const tagPill = document.createElement('span');
+      tagPill.className = `group-tag-pill is-${group.id}`;
+      tagPill.textContent = group.tag;
+
+      const h3 = document.createElement('h3');
+      h3.className = 'group-chapter-title';
+      h3.textContent = group.title;
+
+      headLeft.appendChild(tagPill);
+      headLeft.appendChild(h3);
+
+      const sub = document.createElement('p');
+      sub.className = 'group-chapter-sub';
+      sub.textContent = group.subtitle;
+
+      head.appendChild(headLeft);
+      head.appendChild(sub);
+
+      const grid = document.createElement('div');
+      grid.className = 'modern-menu-grid';
+
+      groupProducts.forEach((product) => {
         const card = document.createElement('article');
         card.className = 'modern-menu-card';
         card.dataset.diet = product.isVeg ? 'veg' : 'non-veg';
         card.dataset.productId = product.id;
-        card.dataset.categoryId = product.categoryId;
+        card.dataset.groupId = group.id;
 
         const media = document.createElement('div');
         media.className = 'modern-card-media';
@@ -364,16 +426,8 @@
         img.loading = Number(product.number) <= 4 ? 'eager' : 'lazy';
 
         const typeBadge = document.createElement('span');
-        if (product.categoryId === 'coffee' || product.categoryId === 'tea') {
-          typeBadge.className = 'modern-card-type is-bev';
-          typeBadge.textContent = 'BEV';
-        } else if (product.categoryId === 'sides') {
-          typeBadge.className = 'modern-card-type is-sides';
-          typeBadge.textContent = 'SIDES';
-        } else {
-          typeBadge.className = 'modern-card-type is-food';
-          typeBadge.textContent = 'FOOD';
-        }
+        typeBadge.className = `modern-card-type is-${group.id}`;
+        typeBadge.textContent = group.tag;
 
         media.appendChild(img);
         media.appendChild(typeBadge);
@@ -422,11 +476,21 @@
           foot.appendChild(createBadge(product.temperature, 'is-temp'));
         }
 
+        const isSaved = savedIds.includes(product.id);
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = isSaved ? 'save-item-btn is-saved' : 'save-item-btn';
+        saveBtn.setAttribute('aria-pressed', String(isSaved));
+        saveBtn.textContent = isSaved ? '★ Saved' : '☆ Save';
+        saveBtn.addEventListener('click', () => toggleSavedItem(product.id, saveBtn));
+
         const detailBtn = document.createElement('button');
         detailBtn.type = 'button';
         detailBtn.className = 'detail-trigger';
         detailBtn.textContent = 'Recipe →';
         detailBtn.addEventListener('click', () => openProductDetail(product));
+
+        foot.appendChild(saveBtn);
         foot.appendChild(detailBtn);
 
         body.appendChild(headRow);
@@ -439,18 +503,30 @@
         grid.appendChild(card);
       });
 
-    menuSections.appendChild(grid);
+      chapter.appendChild(head);
+      chapter.appendChild(grid);
+      menuSections.appendChild(chapter);
+    });
   }
 
-  function applyDietFilter() {
+  function applyMenuFilters() {
     let totalVisible = 0;
 
-    document.querySelectorAll('.modern-menu-card').forEach((card) => {
-      const matches = activeDiet === 'all' || card.dataset.diet === activeDiet;
-      card.hidden = !matches;
-      if (matches) {
-        totalVisible += 1;
-      }
+    document.querySelectorAll('.menu-group-chapter').forEach((chapter) => {
+      const groupMatches = activeGroup === 'all' || chapter.dataset.groupId === activeGroup;
+      let chapterVisible = 0;
+
+      chapter.querySelectorAll('.modern-menu-card').forEach((card) => {
+        const dietMatches = !vegOnly || card.dataset.diet === 'veg';
+        const show = groupMatches && dietMatches;
+        card.hidden = !show;
+        if (show) {
+          chapterVisible += 1;
+          totalVisible += 1;
+        }
+      });
+
+      chapter.hidden = chapterVisible === 0;
     });
 
     if (menuEmpty) {
@@ -458,52 +534,39 @@
     }
   }
 
-  dietButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      dietButtons.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-pressed', 'false');
+  groupPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      groupPills.forEach((p) => {
+        p.classList.remove('is-active');
+        p.setAttribute('aria-selected', 'false');
       });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-pressed', 'true');
-      activeDiet = btn.dataset.diet || 'all';
-      applyDietFilter();
+      pill.classList.add('is-active');
+      pill.setAttribute('aria-selected', 'true');
+      activeGroup = pill.dataset.group || 'all';
+      applyMenuFilters();
     });
   });
 
-  if (resetFilterBtn) {
-    resetFilterBtn.addEventListener('click', () => {
-      activeDiet = 'all';
-      dietButtons.forEach((b) => {
-        const isAll = b.dataset.diet === 'all';
-        b.classList.toggle('is-active', isAll);
-        b.setAttribute('aria-pressed', String(isAll));
-      });
-      applyDietFilter();
+  if (vegOnlyBtn) {
+    vegOnlyBtn.addEventListener('click', () => {
+      vegOnly = !vegOnly;
+      vegOnlyBtn.setAttribute('aria-pressed', String(vegOnly));
+      applyMenuFilters();
     });
   }
 
-  function setupScrollSpy() {
-    const links = document.querySelectorAll('.cat-link');
-    const sections = document.querySelectorAll('.category-section, .meals-section');
-
-    if (!('IntersectionObserver' in window)) return;
-
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.dataset.catId;
-            links.forEach((l) => {
-              l.classList.toggle('is-active', l.dataset.catId === id);
-            });
-          }
-        });
-      },
-      { rootMargin: '-18% 0px -68% 0px' }
-    );
-
-    sections.forEach((sec) => sectionObserver.observe(sec));
+  if (resetFilterBtn) {
+    resetFilterBtn.addEventListener('click', () => {
+      activeGroup = 'all';
+      vegOnly = false;
+      groupPills.forEach((p) => {
+        const isAll = p.dataset.group === 'all';
+        p.classList.toggle('is-active', isAll);
+        p.setAttribute('aria-selected', String(isAll));
+      });
+      if (vegOnlyBtn) vegOnlyBtn.setAttribute('aria-pressed', 'false');
+      applyMenuFilters();
+    });
   }
 
   if (dialogCloseBtn && productDialog) {
@@ -513,7 +576,7 @@
     });
   }
 
-  renderCategoryNav();
   renderMenuSections();
-  setupScrollSpy();
+  applyMenuFilters();
+  syncSavedCounter();
 })();

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -179,8 +179,25 @@
             <h2 class="section-title">Crafted fresh to order.</h2>
           </div>
           <p class="menu-intro-note">
-            Fourteen signature items across six chapters &mdash; select <strong>Recipe &amp; Details</strong> on any item to inspect full preparation steps.
+            Browse by <strong>Beverages</strong>, <strong>Food</strong>, or <strong>Sides</strong> &mdash; save your favorites for Opening Day in Ranchi.
           </p>
+        </div>
+
+        <!-- Clean Scannable Group Filter Strip (Hick's Law) -->
+        <div class="menu-group-bar" role="region" aria-label="Filter menu by Beverages, Food, or Sides">
+          <div class="group-pills" role="tablist" aria-label="Menu sections">
+            <button type="button" class="group-pill is-active" data-group="all" role="tab" aria-selected="true">All <span>14</span></button>
+            <button type="button" class="group-pill" data-group="bev" role="tab" aria-selected="false">Beverages <span>5</span></button>
+            <button type="button" class="group-pill" data-group="food" role="tab" aria-selected="false">Food <span>7</span></button>
+            <button type="button" class="group-pill" data-group="sides" role="tab" aria-selected="false">Sides <span>2</span></button>
+          </div>
+
+          <div class="group-utilities">
+            <button type="button" class="veg-toggle-pill" id="veg-only-btn" aria-pressed="false">
+              <span class="diet-dot veg" aria-hidden="true"></span>Veg Only
+            </button>
+            <span class="saved-count-pill" id="saved-count-pill" hidden>Saved: <strong id="saved-count-num">0</strong></span>
+          </div>
         </div>
 
         <div id="menu-sections" class="menu-sections">
@@ -530,7 +547,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=30"></script>
-  <script src="script.js?v=30"></script>
+  <script src="menu-data.js?v=31"></script>
+  <script src="script.js?v=31"></script>
 </body>
 </html>

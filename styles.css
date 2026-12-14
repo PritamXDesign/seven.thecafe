@@ -888,6 +888,184 @@ a {
   background-color: #E5533D;
 }
 
+/* Clean Scannable Group Filter Strip (BEV / FOOD / SIDES) */
+.menu-group-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.group-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.group-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--forest);
+  background: var(--ivory-card);
+  border: 1.5px solid var(--border);
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.group-pill span {
+  font-size: 0.74rem;
+  opacity: 0.72;
+}
+
+.group-pill:hover {
+  border-color: var(--forest);
+}
+
+.group-pill.is-active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--yellow);
+}
+
+.group-pill.is-active span {
+  opacity: 0.95;
+}
+
+.group-utilities {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.veg-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  background: var(--ivory-card);
+  border: 1.5px solid var(--border);
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.veg-toggle-pill[aria-pressed="true"] {
+  background: rgba(30, 126, 72, 0.12);
+  border-color: var(--veg-green);
+  color: var(--veg-green);
+}
+
+.saved-count-pill {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+  background: var(--yellow);
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+}
+
+/* Menu Group Chapters (Beverages / Food / Sides) */
+.menu-group-chapter[hidden] {
+  display: none;
+}
+
+.group-chapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.group-chapter-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.group-tag-pill {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+}
+
+.group-tag-pill.is-bev {
+  background: var(--forest);
+  color: var(--yellow);
+}
+
+.group-tag-pill.is-food {
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.group-tag-pill.is-sides {
+  background: var(--yellow);
+  color: var(--forest-deep);
+}
+
+.group-chapter-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.group-chapter-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Save / Shortlist Button on Cards */
+.save-item-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.72rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.save-item-btn:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.save-item-btn.is-saved {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--forest-deep);
+}
+
 /* Modern Editorial Menu Grid & Horizontal Cards */
 .menu-sections {
   display: grid;
