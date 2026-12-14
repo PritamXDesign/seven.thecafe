@@ -419,7 +419,7 @@
         media.className = 'modern-card-media';
 
         const img = document.createElement('img');
-        img.src = product.image;
+        img.src = `${product.image}?v=35`;
         img.alt = product.imageAlt;
         img.width = 640;
         img.height = 480;
