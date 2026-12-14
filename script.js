@@ -129,46 +129,89 @@
     });
   });
 
-  // Interactive Philosophy Infographic
-  const spotlightCopy = {
-    brews: {
-      kicker: '01–02 · BREWS',
-      text: 'Manual hot black coffee, chilled creamy cold coffee, classic milk coffee, Indian masala chai, and light black tea.',
+  // Interactive Mood & Pairing Finder
+  const moodPairings = {
+    focus: {
+      tag: 'BEST FOR STUDY & WORK',
+      title: 'BLACK COFFEE + CLASSIC FRENCH FRIES',
+      desc: 'Bold hot black coffee for clean focus, paired with crispy sea-salt fries for the table.',
+      img1: 'assets/espresso-pour-over.jpg',
+      alt1: 'BLACK COFFEE',
+      img2: 'assets/sea-salt-fries.jpg',
+      alt2: 'CLASSIC FRENCH FRIES',
+      href: '#menu',
+      cta: 'Jump to Menu →',
     },
-    mains: {
-      kicker: '03–05 · BURGERS, SANDWICHES & HOTDOGS',
-      text: 'Crispy aloo tikki veg burger, chicken & omelette-layered club specials, butter-grilled sandwiches, and classic chicken hotdog.',
+    chai: {
+      tag: 'GOLDEN HOUR CLASSIC',
+      title: 'MILK TEA + CLASSIC VEG SANDWICH',
+      desc: 'Aromatic Indian masala chai paired with our golden grilled potato & veg sandwich.',
+      img1: 'assets/the-chai-route.jpg',
+      alt1: 'MILK TEA',
+      img2: 'assets/the-green-route.jpg',
+      alt2: 'CLASSIC VEG SANDWICH',
+      href: '#menu',
+      cta: 'Jump to Menu →',
     },
-    sides: {
-      kicker: '06 · GOLDEN SIDES',
-      text: 'Crispy golden French fries and chunky seasoned potato wedges made for sharing.',
+    hungry: {
+      tag: 'HEARTY & LOADED',
+      title: 'CLUB CHICKEN BURGER + POTATO WEDGES',
+      desc: 'Layered chicken, fluffy omelette & cheese burger served with chunky seasoned wedges.',
+      img1: 'assets/club-chicken-burger.jpg',
+      alt1: 'CLUB CHICKEN BURGER',
+      img2: 'assets/the-trail-mix.jpg',
+      alt2: 'POTATO WEDGES',
+      href: '#menu',
+      cta: 'Jump to Menu →',
     },
-    meals: {
-      kicker: '3-PICK MEALS · 7% OFF',
-      text: 'Pair any Coffee or Tea + Veg/Chicken Burger or Sandwich + Side to save 7% off combined prices.',
+    combo: {
+      tag: '3 PICKS · SAVE 7%',
+      title: 'BUILD YOUR VEG OR NON-VEG MEAL',
+      desc: 'Pick any 1 Coffee/Tea + 1 Burger/Sandwich + 1 Side and save 7% off combined prices.',
+      img1: 'assets/cold-coffee.jpg',
+      alt1: 'COLD COFFEE',
+      img2: 'assets/the-pit-stop.jpg',
+      alt2: 'CLASSIC VEG BURGER',
+      href: '#cat-meals',
+      cta: 'Build 7% OFF Meal →',
     },
   };
 
-  const spotlightBox = document.getElementById('infographic-spotlight');
-  const pillarTriggers = document.querySelectorAll('[data-pillar]');
-  pillarTriggers.forEach((el) => {
-    el.addEventListener('click', () => {
-      const key = el.dataset.pillar;
-      const info = spotlightCopy[key];
-      if (!info || !spotlightBox) return;
+  const moodPills = document.querySelectorAll('.mood-pill');
+  const pairingImg1 = document.getElementById('pairing-img-1');
+  const pairingImg2 = document.getElementById('pairing-img-2');
+  const pairingTag = document.getElementById('pairing-tag');
+  const pairingTitle = document.getElementById('pairing-title');
+  const pairingDesc = document.getElementById('pairing-desc');
+  const pairingJumpBtn = document.getElementById('pairing-jump-btn');
 
-      pillarTriggers.forEach((btn) => {
-        const active = btn.dataset.pillar === key;
-        btn.classList.toggle('is-active', active);
-        if (btn.hasAttribute('aria-pressed')) {
-          btn.setAttribute('aria-pressed', String(active));
-        }
+  moodPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const key = pill.dataset.mood;
+      const item = moodPairings[key];
+      if (!item) return;
+
+      moodPills.forEach((p) => {
+        const active = p.dataset.mood === key;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-selected', String(active));
       });
 
-      const kickerEl = spotlightBox.querySelector('.spotlight-kicker');
-      const textEl = spotlightBox.querySelector('p');
-      if (kickerEl) kickerEl.textContent = info.kicker;
-      if (textEl) textEl.textContent = info.text;
+      if (pairingImg1) {
+        pairingImg1.src = item.img1;
+        pairingImg1.alt = item.alt1;
+      }
+      if (pairingImg2) {
+        pairingImg2.src = item.img2;
+        pairingImg2.alt = item.alt2;
+      }
+      if (pairingTag) pairingTag.textContent = item.tag;
+      if (pairingTitle) pairingTitle.textContent = item.title;
+      if (pairingDesc) pairingDesc.textContent = item.desc;
+      if (pairingJumpBtn) {
+        pairingJumpBtn.href = item.href;
+        pairingJumpBtn.textContent = item.cta;
+      }
     });
   });
 
