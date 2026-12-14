@@ -204,6 +204,7 @@
   const STORAGE_SAVED_KEY = 'seven_cafe_saved_picks_v1';
   let activeGroup = 'all';
   let vegOnly = false;
+  let savedOnly = false;
   let savedIds = [];
   try {
     savedIds = JSON.parse(localStorage.getItem(STORAGE_SAVED_KEY) || '[]');
@@ -475,7 +476,8 @@
 
       chapter.querySelectorAll('.modern-menu-card').forEach((card) => {
         const dietMatches = !vegOnly || card.dataset.diet === 'veg';
-        const show = groupMatches && dietMatches;
+        const savedMatches = !savedOnly || savedIds.includes(card.dataset.productId);
+        const show = groupMatches && dietMatches && savedMatches;
         card.hidden = !show;
         if (show) {
           chapterVisible += 1;
@@ -512,16 +514,26 @@
     });
   }
 
+  if (savedCountPill) {
+    savedCountPill.addEventListener('click', () => {
+      savedOnly = !savedOnly;
+      savedCountPill.setAttribute('aria-pressed', String(savedOnly));
+      applyMenuFilters();
+    });
+  }
+
   if (resetFilterBtn) {
     resetFilterBtn.addEventListener('click', () => {
       activeGroup = 'all';
       vegOnly = false;
+      savedOnly = false;
       groupPills.forEach((p) => {
         const isAll = p.dataset.group === 'all';
         p.classList.toggle('is-active', isAll);
         p.setAttribute('aria-selected', String(isAll));
       });
       if (vegOnlyBtn) vegOnlyBtn.setAttribute('aria-pressed', 'false');
+      if (savedCountPill) savedCountPill.setAttribute('aria-pressed', 'false');
       applyMenuFilters();
     });
   }
