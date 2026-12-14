@@ -554,7 +554,7 @@ a {
 }
 
 .philosophy-header {
-  max-width: 780px;
+  max-width: none;
 }
 
 .philosophy-grid {
@@ -565,8 +565,8 @@ a {
 
 @media (min-width: 860px) {
   .philosophy-grid {
-    grid-template-columns: 0.78fr 1.22fr;
-    gap: 4rem;
+    grid-template-columns: auto 1fr;
+    gap: 4.5rem;
   }
 }
 
@@ -575,8 +575,14 @@ a {
   place-items: center;
 }
 
+@media (min-width: 860px) {
+  .seven-hero-mark {
+    justify-items: start;
+  }
+}
+
 .seven-vector-mark {
-  width: clamp(180px, 26vw, 340px);
+  width: clamp(180px, 24vw, 320px);
   height: auto;
   filter: drop-shadow(0 20px 42px rgba(24, 60, 50, 0.18));
 }
@@ -585,12 +591,13 @@ a {
   font-size: clamp(2.25rem, 4.2vw, 3.45rem);
   line-height: 1.08;
   margin-bottom: 1rem;
+  max-width: 24ch;
 }
 
 .philosophy-lead {
   font-size: clamp(1.06rem, 1.45vw, 1.18rem);
   line-height: 1.72;
-  max-width: 64ch;
+  max-width: 72ch;
   margin-bottom: 0;
 }
 
