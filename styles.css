@@ -1605,18 +1605,25 @@ a {
 
 .meal-select {
   width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
   font-family: var(--font-body);
   font-size: 0.86rem;
-  padding: 0.56rem 0.75rem;
+  padding: 0.62rem 2.5rem 0.62rem 0.85rem;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border);
-  background: var(--white);
+  background-color: var(--white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23183C32' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 14px 14px;
   color: var(--charcoal);
   cursor: pointer;
 }
 
 .meal-card-nonveg .meal-select {
-  background: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FFE100' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   border-color: var(--border-brass);
   color: var(--white);
 }
@@ -1931,6 +1938,17 @@ a {
   background: var(--white);
   color: var(--charcoal);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23183C32' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+  background-size: 14px 14px;
+  cursor: pointer;
 }
 
 .field input:focus,
