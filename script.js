@@ -178,7 +178,7 @@
     'COLD COFFEE': 'assets/cold-coffee.jpg',
     'MILK COFFEE': 'assets/milk-coffee.jpg',
     'MILK TEA': 'assets/the-chai-route.jpg',
-    'BLACK TEA': 'assets/jasmine-green-tea.jpg',
+    'BLACK TEA': 'assets/black-tea.jpg',
     'CLASSIC VEG BURGER': 'assets/the-pit-stop.jpg',
     'CLASSIC CHICKEN BURGER': 'assets/chicken-smash-burger.jpg',
     'CLUB CHICKEN BURGER': 'assets/club-chicken-burger.jpg',
