@@ -546,18 +546,27 @@ a {
   opacity: 0.055;
 }
 
-.philosophy-grid {
+.philosophy-layout {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 3rem;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.philosophy-header {
+  max-width: 780px;
+}
+
+.philosophy-grid {
+  display: grid;
+  gap: 2.5rem;
   align-items: center;
 }
 
 @media (min-width: 860px) {
   .philosophy-grid {
-    grid-template-columns: 0.65fr 1.35fr;
-    gap: 5rem;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 4rem;
   }
 }
 
@@ -567,7 +576,7 @@ a {
 }
 
 .seven-vector-mark {
-  width: clamp(140px, 22vw, 290px);
+  width: clamp(180px, 26vw, 340px);
   height: auto;
   filter: drop-shadow(0 20px 42px rgba(24, 60, 50, 0.18));
 }
@@ -575,14 +584,14 @@ a {
 .philosophy-title {
   font-size: clamp(2.25rem, 4.2vw, 3.45rem);
   line-height: 1.08;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .philosophy-lead {
-  font-size: clamp(1.06rem, 1.45vw, 1.2rem);
-  line-height: 1.75;
-  max-width: 62ch;
-  margin-bottom: 2.25rem;
+  font-size: clamp(1.06rem, 1.45vw, 1.18rem);
+  line-height: 1.72;
+  max-width: 64ch;
+  margin-bottom: 0;
 }
 
 .craft-promises {
