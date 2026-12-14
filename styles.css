@@ -603,7 +603,7 @@ a {
   font-size: clamp(1.06rem, 1.45vw, 1.18rem);
   line-height: 1.72;
   max-width: none;
-  margin-bottom: 0;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .craft-promises {
