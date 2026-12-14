@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -91,27 +91,26 @@
       </div>
     </section>
 
-    <!-- Philosophy / Why Seven + Interactive Mood & Pairing Finder -->
+    <!-- Philosophy / Why Seven -->
     <section class="philosophy section-pad" id="philosophy">
       <div class="philosophy-bg-media" aria-hidden="true">
         <img src="assets/menu-spread.jpg" alt="" loading="lazy">
       </div>
       <div class="container philosophy-grid">
-        <div class="philosophy-content">
-          <div class="seven-sculptural-header">
-            <svg class="seven-vector-mark" viewBox="0 0 120 140" width="68" height="80" aria-hidden="true">
-              <path d="M18 18 H78 L68 38 H28 Z" fill="#183C32" transform="translate(5,5)" />
-              <path d="M84 18 H108 L58 128 L46 106 Z" fill="#183C32" transform="translate(5,5)" />
-              <path d="M18 18 H78 L68 38 H28 Z" fill="#FFE100" />
-              <path d="M84 18 H108 L58 128 L46 106 Z" fill="#FFE100" />
-            </svg>
-            <div>
-              <p class="editorial-kicker">Why "SEVEN"?</p>
-              <h2 class="section-title">Less noise on the menu. More craft in every cup and plate.</h2>
-            </div>
-          </div>
+        <div class="seven-hero-mark" aria-hidden="true">
+          <svg class="seven-vector-mark" viewBox="0 0 120 140" width="280" height="326">
+            <path d="M18 18 H78 L68 38 H28 Z" fill="#183C32" transform="translate(5,5)" />
+            <path d="M84 18 H108 L58 128 L46 106 Z" fill="#183C32" transform="translate(5,5)" />
+            <path d="M18 18 H78 L68 38 H28 Z" fill="#FFE100" />
+            <path d="M84 18 H108 L58 128 L46 106 Z" fill="#FFE100" />
+          </svg>
+        </div>
 
-          <p class="body-lg">
+        <div class="philosophy-content">
+          <p class="editorial-kicker">Why "SEVEN"?</p>
+          <h2 class="section-title philosophy-title">Less noise on the menu. More craft in every cup and plate.</h2>
+
+          <p class="body-lg philosophy-lead">
             Instead of a 100-item menu, we perfected <strong>fourteen fresh-made essentials</strong> so every order tastes consistent from your first pour to your last bite.
           </p>
 
@@ -129,33 +128,6 @@
               <span>Built for afternoon focus hours, evening chai breaks, and unhurried hangouts.</span>
             </li>
           </ul>
-        </div>
-
-        <div class="pairing-finder" aria-label="Interactive Mood and Pairing Finder">
-          <div class="pairing-head">
-            <p class="editorial-kicker">NOT SURE WHAT TO PICK?</p>
-            <h3>Find your pairing in one tap</h3>
-          </div>
-
-          <div class="mood-pills" role="tablist" aria-label="Choose your mood">
-            <button type="button" class="mood-pill is-active" data-mood="focus" role="tab" aria-selected="true">Need Focus</button>
-            <button type="button" class="mood-pill" data-mood="chai" role="tab" aria-selected="false">Chai Break</button>
-            <button type="button" class="mood-pill" data-mood="hungry" role="tab" aria-selected="false">Proper Hunger</button>
-            <button type="button" class="mood-pill" data-mood="combo" role="tab" aria-selected="false">Save 7% Meal</button>
-          </div>
-
-          <div class="pairing-result" id="pairing-result" aria-live="polite">
-            <div class="pairing-thumbs">
-              <img id="pairing-img-1" src="assets/espresso-pour-over.jpg" alt="BLACK COFFEE" width="120" height="90">
-              <img id="pairing-img-2" src="assets/sea-salt-fries.jpg" alt="CLASSIC FRENCH FRIES" width="120" height="90">
-            </div>
-            <div class="pairing-copy">
-              <span class="pairing-tag" id="pairing-tag">BEST FOR STUDY &amp; WORK</span>
-              <h4 id="pairing-title">BLACK COFFEE + CLASSIC FRENCH FRIES</h4>
-              <p id="pairing-desc">Bold hot black coffee for clean focus, paired with crispy sea-salt fries for the table.</p>
-              <a href="#menu" class="pairing-jump-btn" id="pairing-jump-btn">Jump to Menu &rarr;</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -537,7 +509,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=36"></script>
-  <script src="script.js?v=36"></script>
+  <script src="menu-data.js?v=37"></script>
+  <script src="script.js?v=37"></script>
 </body>
 </html>
