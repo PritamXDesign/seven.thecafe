@@ -51,11 +51,26 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background-color: var(--ivory);
+  background-color: var(--forest-deep);
   color: var(--charcoal);
   line-height: 1.68;
   letter-spacing: 0.012em;
   -webkit-font-smoothing: antialiased;
+}
+
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--forest-deep);
+}
+
+.site-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
 }
 
 strong,
@@ -287,7 +302,12 @@ a {
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--forest);
+  background: linear-gradient(
+    180deg,
+    rgba(16, 42, 34, 0.86) 0%,
+    rgba(18, 46, 38, 0.74) 55%,
+    rgba(12, 32, 26, 0.9) 100%
+  );
   color: var(--ivory);
   min-height: calc(100svh - 76px);
   display: flex;
@@ -449,6 +469,15 @@ a {
 }
 
 @media (min-width: 900px) {
+  .hero {
+    background: linear-gradient(
+      90deg,
+      rgba(14, 38, 31, 0.92) 0%,
+      rgba(16, 42, 34, 0.8) 46%,
+      rgba(18, 46, 38, 0.36) 100%
+    );
+  }
+
   .hero-grid {
     grid-template-columns: 1.05fr 0.95fr;
     gap: 3.75rem;
@@ -529,7 +558,7 @@ a {
 .philosophy {
   position: relative;
   overflow: hidden;
-  background: var(--ivory-card);
+  background: rgba(250, 248, 243, 0.84);
   border-bottom: 1px solid var(--border);
   min-height: calc(100svh - 76px);
   display: flex;
@@ -649,7 +678,7 @@ a {
 
 /* Complete Digital Menu Section */
 .menu-section {
-  background: var(--ivory);
+  background: rgba(242, 239, 229, 0.86);
   padding-block: clamp(2rem, 4vw, 3rem);
 }
 
@@ -1809,7 +1838,7 @@ a {
 .vibe-section {
   position: relative;
   overflow: hidden;
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.84);
   border-top: 1px solid var(--border);
   padding-block: clamp(4rem, 6.5vw, 5.5rem);
 }
@@ -1970,7 +1999,7 @@ a {
 .visit-section {
   position: relative;
   overflow: hidden;
-  background: var(--ivory);
+  background: rgba(242, 239, 229, 0.85);
   border-top: 1px solid var(--border);
   min-height: calc(100svh - 76px);
   display: flex;
@@ -2129,7 +2158,7 @@ a {
 
 /* Footer */
 .site-footer {
-  background: var(--forest-deep);
+  background: rgba(18, 46, 38, 0.92);
   color: var(--ivory);
   padding-block: 2.25rem;
   border-top: 1px solid var(--border-brass);
