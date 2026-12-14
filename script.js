@@ -144,8 +144,8 @@
       text: 'Crispy golden French fries and chunky seasoned potato wedges made for sharing.',
     },
     meals: {
-      kicker: '3-PICK MEALS · 5% OFF',
-      text: 'Pair any Coffee or Tea + Veg/Chicken Burger or Sandwich + Side to save 5% off combined prices.',
+      kicker: '3-PICK MEALS · 7% OFF',
+      text: 'Pair any Coffee or Tea + Veg/Chicken Burger or Sandwich + Side to save 7% off combined prices.',
     },
   };
 
