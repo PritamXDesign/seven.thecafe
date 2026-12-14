@@ -33,7 +33,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 152px;
+  scroll-padding-top: 96px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -995,13 +995,7 @@ a {
   flex-direction: column;
   box-shadow: 0 8px 24px rgba(24, 60, 50, 0.05);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
-  scroll-margin-top: 196px;
-}
-
-@media (min-width: 860px) {
-  .modern-menu-card {
-    scroll-margin-top: 156px;
-  }
+  scroll-margin-top: 96px;
 }
 
 .modern-menu-card:hover {

@@ -306,6 +306,7 @@
   }
 
   function renderCategoryNav() {
+    if (!categoryNav) return;
     categoryNav.innerHTML = '';
 
     const mealsLink = document.createElement('a');
