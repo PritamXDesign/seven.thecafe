@@ -363,9 +363,16 @@
         img.loading = Number(product.number) <= 4 ? 'eager' : 'lazy';
 
         const typeBadge = document.createElement('span');
-        const isBev = product.categoryId === 'coffee' || product.categoryId === 'tea';
-        typeBadge.className = isBev ? 'modern-card-type is-bev' : 'modern-card-type is-food';
-        typeBadge.textContent = isBev ? 'BEV' : 'FOOD';
+        if (product.categoryId === 'coffee' || product.categoryId === 'tea') {
+          typeBadge.className = 'modern-card-type is-bev';
+          typeBadge.textContent = 'BEV';
+        } else if (product.categoryId === 'sides') {
+          typeBadge.className = 'modern-card-type is-sides';
+          typeBadge.textContent = 'SIDES';
+        } else {
+          typeBadge.className = 'modern-card-type is-food';
+          typeBadge.textContent = 'FOOD';
+        }
 
         media.appendChild(img);
         media.appendChild(typeBadge);

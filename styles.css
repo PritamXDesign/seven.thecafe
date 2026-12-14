@@ -1057,6 +1057,11 @@ a {
   color: var(--ivory);
 }
 
+.modern-card-type.is-sides {
+  background: var(--yellow);
+  color: var(--forest-deep);
+}
+
 .modern-card-body {
   padding: 1.25rem 1.35rem 1.35rem;
   display: flex;
