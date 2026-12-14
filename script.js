@@ -219,12 +219,24 @@
     });
   });
 
-  // Render Complete Digital Menu from window.SEVEN_MENU_DATA
+  // Render Circular Scroll-Driven Menu Gallery from window.SEVEN_MENU_DATA
   const data = window.SEVEN_MENU_DATA;
   if (!data) return;
 
   const categoryNav = document.getElementById('category-nav');
-  const menuSections = document.getElementById('menu-sections');
+  const circularTrack = document.getElementById('menu-sections');
+  const circularRing = document.getElementById('circular-ring');
+  const circularCenterImg = document.getElementById('circular-center-img');
+  const circularCenterNum = document.getElementById('circular-center-num');
+  const circularCatKicker = document.getElementById('circular-cat-kicker');
+  const circularCounter = document.getElementById('circular-counter');
+  const circularItemName = document.getElementById('circular-item-name');
+  const circularItemTitle = document.getElementById('circular-item-title');
+  const circularItemDesc = document.getElementById('circular-item-desc');
+  const circularItemIngredients = document.getElementById('circular-item-ingredients');
+  const circularItemMeta = document.getElementById('circular-item-meta');
+  const circularPrevBtn = document.getElementById('circular-prev-btn');
+  const circularNextBtn = document.getElementById('circular-next-btn');
   const menuEmpty = document.getElementById('menu-empty');
   const resetFilterBtn = document.getElementById('reset-filter-btn');
   const dietButtons = document.querySelectorAll('.diet-btn');
@@ -243,6 +255,8 @@
   const detailPreparation = document.getElementById('detail-preparation');
 
   let activeDiet = 'all';
+  let filteredProducts = [];
+  let activeIndex = 0;
 
   function createDietPill(product) {
     const span = document.createElement('span');
@@ -331,168 +345,230 @@
 
       link.appendChild(num);
       link.appendChild(document.createTextNode(cat.name));
+
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetIdx = filteredProducts.findIndex((p) => p.categoryId === cat.id);
+        if (targetIdx >= 0) {
+          scrollToItemIndex(targetIdx);
+        } else if (circularTrack) {
+          circularTrack.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
       categoryNav.appendChild(link);
     });
   }
 
-  function renderMenuSections() {
-    menuSections.innerHTML = '';
+  function getOrbitRadius() {
+    const wrap = circularRing ? circularRing.parentElement : null;
+    const width = wrap ? wrap.clientWidth : 400;
+    return Math.max(115, width / 2 - 4);
+  }
 
-    data.categories.forEach((cat) => {
-      const catProducts = data.products.filter(
-        (p) => p.categoryId === cat.id && p.available
-      );
+  function buildCircularNodes() {
+    if (!circularRing) return;
+    circularRing.innerHTML = '';
 
-      const section = document.createElement('section');
-      section.className = 'category-section';
-      section.id = `cat-${cat.id}`;
-      section.dataset.catId = cat.id;
+    const total = filteredProducts.length;
+    if (total === 0) return;
 
-      const head = document.createElement('div');
-      head.className = 'category-head';
+    const radius = getOrbitRadius();
 
-      const headLeft = document.createElement('div');
-      headLeft.className = 'category-head-left';
+    filteredProducts.forEach((product, idx) => {
+      const angleDeg = (idx / total) * 360 - 90;
+      const angleRad = (angleDeg * Math.PI) / 180;
+      const x = Math.cos(angleRad) * radius;
+      const y = Math.sin(angleRad) * radius;
 
-      const num = document.createElement('span');
-      num.className = 'category-num';
-      num.textContent = `CATEGORY ${cat.number}`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = idx === activeIndex ? 'circular-node is-active' : 'circular-node';
+      btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${-getRingRotation()}deg)`;
+      btn.setAttribute('aria-label', `${product.number}. ${product.name}`);
+      btn.title = `${product.number}. ${product.name}`;
 
-      const h2 = document.createElement('h3');
-      h2.className = 'category-name';
-      h2.textContent = cat.name;
+      const img = document.createElement('img');
+      img.src = product.image;
+      img.alt = product.name;
+      img.loading = 'lazy';
+      btn.appendChild(img);
 
-      headLeft.appendChild(num);
-      headLeft.appendChild(h2);
-
-      const sub = document.createElement('p');
-      sub.className = 'category-subtitle';
-      sub.textContent = cat.subtitle;
-
-      head.appendChild(headLeft);
-      head.appendChild(sub);
-
-      const grid = document.createElement('div');
-      grid.className = catProducts.length === 1 ? 'product-grid is-single-item' : 'product-grid';
-
-      catProducts.forEach((product) => {
-        const card = document.createElement('article');
-        card.className = 'product-card';
-        card.dataset.diet = product.isVeg ? 'veg' : 'non-veg';
-        card.dataset.productId = product.id;
-
-        const media = document.createElement('div');
-        media.className = 'product-media';
-
-        const img = document.createElement('img');
-        img.src = product.image;
-        img.alt = product.imageAlt;
-        img.width = 640;
-        img.height = 400;
-        img.loading = Number(product.number) <= 2 ? 'eager' : 'lazy';
-
-        const numBadge = document.createElement('span');
-        numBadge.className = 'product-number-badge';
-        numBadge.textContent = product.number;
-
-        media.appendChild(img);
-        media.appendChild(numBadge);
-
-        const body = document.createElement('div');
-        body.className = 'product-body';
-
-        const catKicker = document.createElement('p');
-        catKicker.className = 'product-category-kicker';
-        catKicker.textContent = `CATEGORY ${cat.number} — ${cat.name}`;
-
-        const topRow = document.createElement('div');
-        topRow.className = 'product-top-row';
-
-        const titles = document.createElement('div');
-        const h4 = document.createElement('h4');
-        h4.className = 'product-name';
-        h4.textContent = product.name;
-
-        const titleP = document.createElement('p');
-        titleP.className = 'product-title';
-        titleP.textContent = product.title;
-
-        titles.appendChild(h4);
-        titles.appendChild(titleP);
-
-        topRow.appendChild(titles);
-        const priceText = product.price !== null ? `₹${product.price}` : product.priceLabel;
-        if (priceText) {
-          const price = document.createElement('span');
-          price.className = 'product-price';
-          price.textContent = priceText;
-          topRow.appendChild(price);
-        }
-
-        const desc = document.createElement('p');
-        desc.className = 'product-desc';
-        desc.textContent = product.description;
-
-        const ingLine = document.createElement('p');
-        ingLine.className = 'product-ingredients-line';
-        const ingLabel = document.createElement('strong');
-        ingLabel.textContent = 'Ingredients: ';
-        ingLine.appendChild(ingLabel);
-        ingLine.appendChild(document.createTextNode(product.ingredients.join(' · ')));
-
-        const metaRow = document.createElement('div');
-        metaRow.className = 'product-meta-row';
-
-        metaRow.appendChild(createDietPill(product));
-        if (product.temperature) {
-          metaRow.appendChild(createBadge(product.temperature, 'is-temp'));
-        }
-
-        const detailBtn = document.createElement('button');
-        detailBtn.type = 'button';
-        detailBtn.className = 'detail-trigger';
-        detailBtn.textContent = 'Recipe & Details';
-        detailBtn.addEventListener('click', () => openProductDetail(product));
-
-        metaRow.appendChild(detailBtn);
-
-        body.appendChild(catKicker);
-        body.appendChild(topRow);
-        body.appendChild(desc);
-        body.appendChild(ingLine);
-        body.appendChild(metaRow);
-
-        card.appendChild(media);
-        card.appendChild(body);
-        grid.appendChild(card);
+      btn.addEventListener('click', () => {
+        scrollToItemIndex(idx);
       });
 
-      section.appendChild(head);
-      section.appendChild(grid);
-      menuSections.appendChild(section);
+      circularRing.appendChild(btn);
     });
+  }
+
+  function getRingRotation() {
+    const total = filteredProducts.length || 1;
+    return -(activeIndex / total) * 360;
+  }
+
+  function setActiveProduct(idx) {
+    if (filteredProducts.length === 0) return;
+    const clamped = Math.max(0, Math.min(filteredProducts.length - 1, idx));
+    activeIndex = clamped;
+
+    const product = filteredProducts[activeIndex];
+    const cat = data.categories.find((c) => c.id === product.categoryId);
+
+    // Rotate ring so active node lands at the top (-90deg)
+    const rot = getRingRotation();
+    if (circularRing) {
+      circularRing.style.transform = `rotate(${rot}deg)`;
+      const nodes = circularRing.querySelectorAll('.circular-node');
+      const total = filteredProducts.length;
+      const radius = getOrbitRadius();
+      nodes.forEach((node, i) => {
+        const angleDeg = (i / total) * 360 - 90;
+        const angleRad = (angleDeg * Math.PI) / 180;
+        const x = Math.cos(angleRad) * radius;
+        const y = Math.sin(angleRad) * radius;
+        const scale = i === activeIndex ? 1.18 : 1;
+        node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${-rot}deg) scale(${scale})`;
+        node.classList.toggle('is-active', i === activeIndex);
+      });
+    }
+
+    if (circularCenterImg) {
+      circularCenterImg.src = product.image;
+      circularCenterImg.alt = product.imageAlt;
+    }
+    if (circularCenterNum) circularCenterNum.textContent = product.number;
+    if (circularCatKicker && cat) {
+      circularCatKicker.textContent = `CATEGORY ${cat.number} — ${cat.name.toUpperCase()}`;
+    }
+    if (circularCounter) {
+      circularCounter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(
+        filteredProducts.length
+      ).padStart(2, '0')}`;
+    }
+    if (circularItemName) circularItemName.textContent = product.name;
+    if (circularItemTitle) circularItemTitle.textContent = product.title;
+    if (circularItemDesc) circularItemDesc.textContent = product.description;
+
+    if (circularItemIngredients) {
+      circularItemIngredients.innerHTML = '';
+      const label = document.createElement('strong');
+      label.textContent = 'Ingredients: ';
+      circularItemIngredients.appendChild(label);
+      circularItemIngredients.appendChild(document.createTextNode(product.ingredients.join(' · ')));
+    }
+
+    if (circularItemMeta) {
+      circularItemMeta.innerHTML = '';
+      circularItemMeta.appendChild(createDietPill(product));
+      if (product.temperature) {
+        circularItemMeta.appendChild(createBadge(product.temperature, 'is-temp'));
+      }
+      const detailBtn = document.createElement('button');
+      detailBtn.type = 'button';
+      detailBtn.className = 'detail-trigger';
+      detailBtn.textContent = 'Recipe & Details';
+      detailBtn.addEventListener('click', () => openProductDetail(product));
+      circularItemMeta.appendChild(detailBtn);
+    }
+
+    // Highlight matching category in toolbar when inside gallery
+    if (cat) {
+      document.querySelectorAll('.cat-link').forEach((l) => {
+        l.classList.toggle('is-active', l.dataset.catId === cat.id);
+      });
+    }
+  }
+
+  function scrollToItemIndex(idx) {
+    if (!circularTrack || filteredProducts.length === 0) return;
+    const clamped = Math.max(0, Math.min(filteredProducts.length - 1, idx));
+    const trackTop = circularTrack.getBoundingClientRect().top + window.scrollY;
+    const scrollable = Math.max(1, circularTrack.offsetHeight - window.innerHeight);
+    const ratio = filteredProducts.length > 1 ? clamped / (filteredProducts.length - 1) : 0;
+    const targetY = trackTop + ratio * scrollable - 150;
+    window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    setActiveProduct(clamped);
   }
 
   function applyDietFilter() {
-    let totalVisible = 0;
-
-    document.querySelectorAll('.category-section').forEach((section) => {
-      let sectionVisible = 0;
-      section.querySelectorAll('.product-card').forEach((card) => {
-        const matches = activeDiet === 'all' || card.dataset.diet === activeDiet;
-        card.hidden = !matches;
-        if (matches) {
-          sectionVisible += 1;
-          totalVisible += 1;
-        }
-      });
-      section.hidden = sectionVisible === 0;
+    filteredProducts = data.products.filter((p) => {
+      if (!p.available) return false;
+      if (activeDiet === 'veg') return p.isVeg;
+      if (activeDiet === 'non-veg') return !p.isVeg;
+      return true;
     });
 
+    if (circularTrack) {
+      circularTrack.hidden = filteredProducts.length === 0;
+      const trackVh = Math.max(140, filteredProducts.length * 36);
+      circularTrack.style.minHeight = `${trackVh}vh`;
+    }
     if (menuEmpty) {
-      menuEmpty.hidden = totalVisible > 0;
+      menuEmpty.hidden = filteredProducts.length > 0;
+    }
+
+    activeIndex = 0;
+    buildCircularNodes();
+    if (filteredProducts.length > 0) {
+      setActiveProduct(0);
     }
   }
+
+  if (circularPrevBtn) {
+    circularPrevBtn.addEventListener('click', () => {
+      const prev = activeIndex > 0 ? activeIndex - 1 : filteredProducts.length - 1;
+      scrollToItemIndex(prev);
+    });
+  }
+
+  if (circularNextBtn) {
+    circularNextBtn.addEventListener('click', () => {
+      const next = activeIndex + 1 < filteredProducts.length ? activeIndex + 1 : 0;
+      scrollToItemIndex(next);
+    });
+  }
+
+  // Sync circular gallery index smoothly with page scroll
+  let scrollRaf = null;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = null;
+        if (!circularTrack || circularTrack.hidden || filteredProducts.length <= 1) return;
+        const rect = circularTrack.getBoundingClientRect();
+        const mealsEl = document.getElementById('cat-meals');
+        const mealsRect = mealsEl ? mealsEl.getBoundingClientRect() : null;
+
+        if (mealsRect && mealsRect.top > 120 && rect.top > 260) {
+          document.querySelectorAll('.cat-link').forEach((l) => {
+            l.classList.toggle('is-active', l.dataset.catId === 'meals');
+          });
+          return;
+        }
+
+        const totalScrollable = Math.max(1, circularTrack.offsetHeight - window.innerHeight * 0.75);
+        const passed = Math.max(0, Math.min(totalScrollable, 160 - rect.top));
+        const progress = passed / totalScrollable;
+        const nextIdx = Math.min(
+          filteredProducts.length - 1,
+          Math.floor(progress * filteredProducts.length)
+        );
+        if (nextIdx !== activeIndex) {
+          setActiveProduct(nextIdx);
+        }
+      });
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('resize', () => {
+    if (filteredProducts.length > 0) {
+      setActiveProduct(activeIndex);
+    }
+  });
 
   dietButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -519,29 +595,6 @@
     });
   }
 
-  function setupScrollSpy() {
-    const links = document.querySelectorAll('.cat-link');
-    const sections = document.querySelectorAll('.category-section, .meals-section');
-
-    if (!('IntersectionObserver' in window)) return;
-
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.dataset.catId;
-            links.forEach((l) => {
-              l.classList.toggle('is-active', l.dataset.catId === id);
-            });
-          }
-        });
-      },
-      { rootMargin: '-18% 0px -68% 0px' }
-    );
-
-    sections.forEach((sec) => sectionObserver.observe(sec));
-  }
-
   if (dialogCloseBtn && productDialog) {
     dialogCloseBtn.addEventListener('click', () => productDialog.close());
     productDialog.addEventListener('click', (event) => {
@@ -550,6 +603,5 @@
   }
 
   renderCategoryNav();
-  renderMenuSections();
-  setupScrollSpy();
+  applyDietFilter();
 })();

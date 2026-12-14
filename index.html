@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -329,8 +329,44 @@
           </div>
         </section>
 
-        <div id="menu-sections" class="menu-sections">
-          <!-- Categories & 14 Product Cards rendered from menu-data.js -->
+        <div id="menu-sections" class="circular-track">
+          <div class="circular-sticky-stage" id="circular-stage">
+            <div class="circular-stage-grid">
+              <!-- Left: Orbital Circular Photo Wheel -->
+              <div class="circular-wheel-wrap" aria-label="Circular Menu Gallery">
+                <div class="circular-ring" id="circular-ring"></div>
+                <div class="circular-center-dish">
+                  <img id="circular-center-img" src="assets/espresso-pour-over.jpg" alt="BLACK COFFEE" width="320" height="320">
+                  <span class="circular-center-num" id="circular-center-num">01</span>
+                </div>
+              </div>
+
+              <!-- Right: Active Item Information -->
+              <article class="circular-info-card" id="circular-info-card" aria-live="polite">
+                <div class="circular-info-top">
+                  <p class="product-category-kicker" id="circular-cat-kicker">CATEGORY 01 — COFFEE</p>
+                  <span class="circular-counter" id="circular-counter">01 / 14</span>
+                </div>
+
+                <div>
+                  <h3 class="circular-item-name" id="circular-item-name">BLACK COFFEE</h3>
+                  <p class="circular-item-title" id="circular-item-title">Hot Black Coffee</p>
+                </div>
+
+                <p class="circular-item-desc" id="circular-item-desc"></p>
+
+                <p class="product-ingredients-line" id="circular-item-ingredients"></p>
+
+                <div class="product-meta-row" id="circular-item-meta"></div>
+
+                <div class="circular-controls">
+                  <button type="button" class="circular-nav-btn" id="circular-prev-btn" aria-label="Previous menu item">&larr; Prev</button>
+                  <button type="button" class="circular-nav-btn" id="circular-next-btn" aria-label="Next menu item">Next &rarr;</button>
+                  <span class="circular-scroll-hint">Scroll to rotate menu</span>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
 
         <p id="menu-empty" class="menu-empty" hidden>
@@ -554,7 +590,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=21"></script>
-  <script src="script.js?v=21"></script>
+  <script src="menu-data.js?v=22"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>
