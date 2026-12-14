@@ -312,25 +312,27 @@
     mealsLink.href = '#cat-meals';
     mealsLink.className = 'cat-link is-active';
     mealsLink.dataset.catId = 'meals';
-    const mealsNum = document.createElement('span');
-    mealsNum.className = 'cat-link-num';
-    mealsNum.textContent = '★';
-    mealsLink.appendChild(mealsNum);
-    mealsLink.appendChild(document.createTextNode('Meals'));
+    mealsLink.textContent = 'Meals';
     categoryNav.appendChild(mealsLink);
 
     data.categories.forEach((cat) => {
       const link = document.createElement('a');
-      link.href = `#cat-${cat.id}`;
+      link.href = `#menu-sections`;
       link.className = 'cat-link';
       link.dataset.catId = cat.id;
-
-      const num = document.createElement('span');
-      num.className = 'cat-link-num';
-      num.textContent = cat.number;
-
-      link.appendChild(num);
-      link.appendChild(document.createTextNode(cat.name));
+      link.textContent = cat.name;
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const firstMatch = menuSections.querySelector(
+          `.modern-menu-card[data-category-id="${cat.id}"]:not([hidden])`
+        );
+        if (firstMatch) {
+          firstMatch.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        document.querySelectorAll('.cat-link').forEach((l) => {
+          l.classList.toggle('is-active', l.dataset.catId === cat.id);
+        });
+      });
       categoryNav.appendChild(link);
     });
   }
@@ -338,49 +340,17 @@
   function renderMenuSections() {
     menuSections.innerHTML = '';
 
-    data.categories.forEach((cat) => {
-      const catProducts = data.products.filter(
-        (p) => p.categoryId === cat.id && p.available
-      );
+    const grid = document.createElement('div');
+    grid.className = 'modern-menu-grid';
 
-      const section = document.createElement('section');
-      section.className = 'category-section';
-      section.id = `cat-${cat.id}`;
-      section.dataset.catId = cat.id;
-
-      const head = document.createElement('div');
-      head.className = 'category-head';
-
-      const headLeft = document.createElement('div');
-      headLeft.className = 'category-head-left';
-
-      const num = document.createElement('span');
-      num.className = 'category-num';
-      num.textContent = `CATEGORY ${cat.number}`;
-
-      const h3 = document.createElement('h3');
-      h3.className = 'category-name';
-      h3.textContent = cat.name;
-
-      headLeft.appendChild(num);
-      headLeft.appendChild(h3);
-
-      const sub = document.createElement('p');
-      sub.className = 'category-subtitle';
-      sub.textContent = cat.subtitle;
-
-      head.appendChild(headLeft);
-      head.appendChild(sub);
-
-      const grid = document.createElement('div');
-      grid.className =
-        catProducts.length === 1 ? 'modern-menu-grid is-single-item' : 'modern-menu-grid';
-
-      catProducts.forEach((product) => {
+    data.products
+      .filter((p) => p.available)
+      .forEach((product) => {
         const card = document.createElement('article');
         card.className = 'modern-menu-card';
         card.dataset.diet = product.isVeg ? 'veg' : 'non-veg';
         card.dataset.productId = product.id;
+        card.dataset.categoryId = product.categoryId;
 
         const media = document.createElement('div');
         media.className = 'modern-card-media';
@@ -388,16 +358,11 @@
         const img = document.createElement('img');
         img.src = product.image;
         img.alt = product.imageAlt;
-        img.width = 360;
-        img.height = 360;
+        img.width = 640;
+        img.height = 480;
         img.loading = Number(product.number) <= 4 ? 'eager' : 'lazy';
 
-        const numBadge = document.createElement('span');
-        numBadge.className = 'modern-card-num';
-        numBadge.textContent = product.number;
-
         media.appendChild(img);
-        media.appendChild(numBadge);
 
         const body = document.createElement('div');
         body.className = 'modern-card-body';
@@ -460,26 +425,18 @@
         grid.appendChild(card);
       });
 
-      section.appendChild(head);
-      section.appendChild(grid);
-      menuSections.appendChild(section);
-    });
+    menuSections.appendChild(grid);
   }
 
   function applyDietFilter() {
     let totalVisible = 0;
 
-    document.querySelectorAll('.category-section').forEach((section) => {
-      let sectionVisible = 0;
-      section.querySelectorAll('.modern-menu-card').forEach((card) => {
-        const matches = activeDiet === 'all' || card.dataset.diet === activeDiet;
-        card.hidden = !matches;
-        if (matches) {
-          sectionVisible += 1;
-          totalVisible += 1;
-        }
-      });
-      section.hidden = sectionVisible === 0;
+    document.querySelectorAll('.modern-menu-card').forEach((card) => {
+      const matches = activeDiet === 'all' || card.dataset.diet === activeDiet;
+      card.hidden = !matches;
+      if (matches) {
+        totalVisible += 1;
+      }
     });
 
     if (menuEmpty) {
