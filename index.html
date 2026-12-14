@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -204,16 +204,13 @@
 
         <!-- MEALS Section (Top for higher visibility & orders) -->
         <section class="meals-section" id="cat-meals" data-cat-id="meals" aria-labelledby="meals-heading">
-          <div class="category-head">
-            <div class="category-head-left">
-              <span class="category-num">COMBO</span>
-              <h3 id="meals-heading" class="category-name">MEALS</h3>
-            </div>
-            <p class="category-subtitle">Three Picks. One Meal. 5% Less.</p>
+          <div class="meals-section-head">
+            <h3 id="meals-heading" class="meals-heading">MEALS</h3>
+            <p class="meals-subheading">Three Picks. One Meal. 5% Less.</p>
           </div>
 
           <div class="meals-grid">
-            <!-- 01. VEG MEAL -->
+            <!-- VEG MEAL -->
             <article class="meal-card meal-card-veg">
               <div class="meal-triptych" data-meal-preview="veg" aria-label="Veg Meal live preview">
                 <img data-slot-img="drink" src="assets/espresso-pour-over.jpg" alt="Selected Coffee or Tea" loading="lazy">
@@ -225,7 +222,6 @@
               <div class="meal-body">
                 <div class="meal-top">
                   <div>
-                    <span class="meal-num">01 / VEG MEAL</span>
                     <h4 class="meal-title">VEG MEAL</h4>
                   </div>
                   <span class="meta-pill is-veg">
@@ -235,29 +231,29 @@
 
                 <div class="meal-picks-builder">
                   <label class="meal-pick-field">
-                    <span>1. Coffee or Tea</span>
+                    <span>Coffee or Tea</span>
                     <select class="meal-select" data-meal="veg" data-slot="drink" aria-label="Veg Meal Coffee or Tea">
-                      <option value="BLACK COFFEE">01. BLACK COFFEE (Hot)</option>
-                      <option value="COLD COFFEE">02. COLD COFFEE (Cold)</option>
-                      <option value="MILK COFFEE">03. MILK COFFEE (Hot)</option>
-                      <option value="MILK TEA">04. MILK TEA (Hot)</option>
-                      <option value="BLACK TEA">05. BLACK TEA (Hot)</option>
+                      <option value="BLACK COFFEE">BLACK COFFEE (Hot)</option>
+                      <option value="COLD COFFEE">COLD COFFEE (Cold)</option>
+                      <option value="MILK COFFEE">MILK COFFEE (Hot)</option>
+                      <option value="MILK TEA">MILK TEA (Hot)</option>
+                      <option value="BLACK TEA">BLACK TEA (Hot)</option>
                     </select>
                   </label>
 
                   <label class="meal-pick-field">
-                    <span>2. Veg Burger or Sandwich</span>
+                    <span>Veg Burger or Sandwich</span>
                     <select class="meal-select" data-meal="veg" data-slot="main" aria-label="Veg Meal Burger or Sandwich">
-                      <option value="CLASSIC VEG BURGER">06. CLASSIC VEG BURGER</option>
-                      <option value="CLASSIC VEG SANDWICH">09. CLASSIC VEG SANDWICH</option>
+                      <option value="CLASSIC VEG BURGER">CLASSIC VEG BURGER</option>
+                      <option value="CLASSIC VEG SANDWICH">CLASSIC VEG SANDWICH</option>
                     </select>
                   </label>
 
                   <label class="meal-pick-field">
-                    <span>3. Veg Side</span>
+                    <span>Veg Side</span>
                     <select class="meal-select" data-meal="veg" data-slot="side" aria-label="Veg Meal Side">
-                      <option value="CLASSIC FRENCH FRIES">13. CLASSIC FRENCH FRIES</option>
-                      <option value="POTATO WEDGES">14. POTATO WEDGES</option>
+                      <option value="CLASSIC FRENCH FRIES">CLASSIC FRENCH FRIES</option>
+                      <option value="POTATO WEDGES">POTATO WEDGES</option>
                     </select>
                   </label>
                 </div>
@@ -269,7 +265,7 @@
               </div>
             </article>
 
-            <!-- 02. NON-VEG MEAL -->
+            <!-- NON-VEG MEAL -->
             <article class="meal-card meal-card-nonveg">
               <div class="meal-triptych" data-meal-preview="nonveg" aria-label="Non-Veg Meal live preview">
                 <img data-slot-img="drink" src="assets/espresso-pour-over.jpg" alt="Selected Coffee or Tea" loading="lazy">
@@ -281,7 +277,6 @@
               <div class="meal-body">
                 <div class="meal-top">
                   <div>
-                    <span class="meal-num">02 / NON-VEG MEAL</span>
                     <h4 class="meal-title">NON-VEG MEAL</h4>
                   </div>
                   <span class="meta-pill is-nonveg">
@@ -291,31 +286,31 @@
 
                 <div class="meal-picks-builder">
                   <label class="meal-pick-field">
-                    <span>1. Coffee or Tea</span>
+                    <span>Coffee or Tea</span>
                     <select class="meal-select" data-meal="nonveg" data-slot="drink" aria-label="Non-Veg Meal Coffee or Tea">
-                      <option value="BLACK COFFEE">01. BLACK COFFEE (Hot)</option>
-                      <option value="COLD COFFEE">02. COLD COFFEE (Cold)</option>
-                      <option value="MILK COFFEE">03. MILK COFFEE (Hot)</option>
-                      <option value="MILK TEA">04. MILK TEA (Hot)</option>
-                      <option value="BLACK TEA">05. BLACK TEA (Hot)</option>
+                      <option value="BLACK COFFEE">BLACK COFFEE (Hot)</option>
+                      <option value="COLD COFFEE">COLD COFFEE (Cold)</option>
+                      <option value="MILK COFFEE">MILK COFFEE (Hot)</option>
+                      <option value="MILK TEA">MILK TEA (Hot)</option>
+                      <option value="BLACK TEA">BLACK TEA (Hot)</option>
                     </select>
                   </label>
 
                   <label class="meal-pick-field">
-                    <span>2. Chicken Burger or Sandwich</span>
+                    <span>Chicken Burger or Sandwich</span>
                     <select class="meal-select" data-meal="nonveg" data-slot="main" aria-label="Non-Veg Meal Burger or Sandwich">
-                      <option value="CLASSIC CHICKEN BURGER">07. CLASSIC CHICKEN BURGER</option>
-                      <option value="CLUB CHICKEN BURGER">08. CLUB CHICKEN BURGER</option>
-                      <option value="CLASSIC CHICKEN SANDWICH">10. CLASSIC CHICKEN SANDWICH</option>
-                      <option value="CLUB CHICKEN SANDWICH">11. CLUB CHICKEN SANDWICH</option>
+                      <option value="CLASSIC CHICKEN BURGER">CLASSIC CHICKEN BURGER</option>
+                      <option value="CLUB CHICKEN BURGER">CLUB CHICKEN BURGER</option>
+                      <option value="CLASSIC CHICKEN SANDWICH">CLASSIC CHICKEN SANDWICH</option>
+                      <option value="CLUB CHICKEN SANDWICH">CLUB CHICKEN SANDWICH</option>
                     </select>
                   </label>
 
                   <label class="meal-pick-field">
-                    <span>3. Side</span>
+                    <span>Side</span>
                     <select class="meal-select" data-meal="nonveg" data-slot="side" aria-label="Non-Veg Meal Side">
-                      <option value="CLASSIC FRENCH FRIES">13. CLASSIC FRENCH FRIES</option>
-                      <option value="POTATO WEDGES">14. POTATO WEDGES</option>
+                      <option value="CLASSIC FRENCH FRIES">CLASSIC FRENCH FRIES</option>
+                      <option value="POTATO WEDGES">POTATO WEDGES</option>
                     </select>
                   </label>
                 </div>
@@ -554,7 +549,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=23"></script>
-  <script src="script.js?v=23"></script>
+  <script src="menu-data.js?v=24"></script>
+  <script src="script.js?v=24"></script>
 </body>
 </html>
