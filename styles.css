@@ -591,13 +591,13 @@ a {
   font-size: clamp(2.25rem, 4.2vw, 3.45rem);
   line-height: 1.08;
   margin-bottom: 1rem;
-  max-width: 24ch;
+  max-width: none;
 }
 
 .philosophy-lead {
   font-size: clamp(1.06rem, 1.45vw, 1.18rem);
   line-height: 1.72;
-  max-width: 72ch;
+  max-width: none;
   margin-bottom: 0;
 }
 
