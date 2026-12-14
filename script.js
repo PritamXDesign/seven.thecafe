@@ -362,7 +362,13 @@
         img.height = 480;
         img.loading = Number(product.number) <= 4 ? 'eager' : 'lazy';
 
+        const typeBadge = document.createElement('span');
+        const isBev = product.categoryId === 'coffee' || product.categoryId === 'tea';
+        typeBadge.className = isBev ? 'modern-card-type is-bev' : 'modern-card-type is-food';
+        typeBadge.textContent = isBev ? 'BEV' : 'FOOD';
+
         media.appendChild(img);
+        media.appendChild(typeBadge);
 
         const body = document.createElement('div');
         body.className = 'modern-card-body';
