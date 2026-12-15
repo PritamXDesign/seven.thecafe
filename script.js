@@ -162,18 +162,21 @@
   // Interactive Ranchi Vibe Time-Slot Switcher
   const vibeTabs = document.querySelectorAll('.vibe-tab');
   const vibeCards = document.querySelectorAll('[data-vibe-card]');
-  vibeTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.vibe;
-      vibeTabs.forEach((t) => {
-        const active = t.dataset.vibe === target;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      vibeCards.forEach((c) => {
-        c.classList.toggle('is-highlighted', c.dataset.vibeCard === target);
-      });
+  const setActiveVibe = (target) => {
+    vibeTabs.forEach((t) => {
+      const active = t.dataset.vibe === target;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
     });
+    vibeCards.forEach((c) => {
+      c.classList.toggle('is-highlighted', c.dataset.vibeCard === target);
+    });
+  };
+  vibeTabs.forEach((tab) => {
+    tab.addEventListener('click', () => setActiveVibe(tab.dataset.vibe));
+  });
+  vibeCards.forEach((card) => {
+    card.addEventListener('click', () => setActiveVibe(card.dataset.vibeCard));
   });
 
   // Render Grouped Modern Menu (Beverages / Food / Sides) + Shortlist Retention UX

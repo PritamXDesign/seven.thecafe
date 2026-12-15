@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true">
@@ -281,48 +281,148 @@
     <!-- The Space & Ranchi Vibe (Interactive Timeline Infographic) -->
     <section class="vibe-section section-pad" id="space">
       <div class="container vibe-container">
-        <div class="vibe-header">
-          <p class="editorial-kicker">The Ranchi Vibe &middot; 2 PM – 10 PM</p>
-          <h2 class="section-title">Designed for slow afternoons, focus hours, and evening catch-ups.</h2>
+        <div class="vibe-top-row">
+          <div class="vibe-header">
+            <p class="editorial-kicker">The Ranchi Vibe &middot; 2 PM – 10 PM</p>
+            <h2 class="section-title">Eight hours of craft, mapped from first pour to last bite.</h2>
+          </div>
+          <div class="vibe-rhythm-badge" aria-label="Daily operating rhythm">
+            <span class="rhythm-num">8H</span>
+            <div class="rhythm-meta">
+              <strong>2:00 PM – 10:00 PM</strong>
+              <span>Daily Ranchi Rhythm</span>
+            </div>
+          </div>
         </div>
 
-        <div class="vibe-timeline" role="tablist" aria-label="Ranchi Cafe Time Slots">
-          <button type="button" class="vibe-tab is-active" data-vibe="afternoon" role="tab" aria-selected="true">
-            <span class="vibe-time">2:00 PM – 5:00 PM</span>
-            <strong>Focus &amp; First Pour</strong>
-          </button>
-          <button type="button" class="vibe-tab" data-vibe="sunset" role="tab" aria-selected="false">
-            <span class="vibe-time">5:00 PM – 7:30 PM</span>
-            <strong>Chai &amp; Golden Hour</strong>
-          </button>
-          <button type="button" class="vibe-tab" data-vibe="evening" role="tab" aria-selected="false">
-            <span class="vibe-time">7:30 PM – 10:00 PM</span>
-            <strong>Late Bites &amp; Hangout</strong>
-          </button>
+        <!-- Infographic Timeline Track -->
+        <div class="vibe-track-wrap">
+          <div class="vibe-track-line" aria-hidden="true"></div>
+          <div class="vibe-timeline" role="tablist" aria-label="Ranchi Cafe Time Slots">
+            <button type="button" class="vibe-tab is-active" data-vibe="afternoon" role="tab" aria-selected="true">
+              <span class="vibe-node" aria-hidden="true">01</span>
+              <div class="vibe-tab-text">
+                <span class="vibe-time">2:00 PM – 5:00 PM</span>
+                <strong>Focus &amp; First Pour</strong>
+              </div>
+            </button>
+            <button type="button" class="vibe-tab" data-vibe="sunset" role="tab" aria-selected="false">
+              <span class="vibe-node" aria-hidden="true">02</span>
+              <div class="vibe-tab-text">
+                <span class="vibe-time">5:00 PM – 7:30 PM</span>
+                <strong>Chai &amp; Golden Hour</strong>
+              </div>
+            </button>
+            <button type="button" class="vibe-tab" data-vibe="evening" role="tab" aria-selected="false">
+              <span class="vibe-node" aria-hidden="true">03</span>
+              <div class="vibe-tab-text">
+                <span class="vibe-time">7:30 PM – 10:00 PM</span>
+                <strong>Late Bites &amp; Hangout</strong>
+              </div>
+            </button>
+          </div>
         </div>
 
+        <!-- Infographic Phase Columns -->
         <div class="vibe-grid">
-          <div class="vibe-card vibe-forest is-highlighted" data-vibe-card="afternoon">
-            <span class="vibe-kicker">01 / Work &amp; Study</span>
+          <article class="vibe-card vibe-forest is-highlighted" data-vibe-card="afternoon">
+            <div class="vibe-card-head">
+              <span class="vibe-kicker">01 / Work &amp; Study</span>
+              <svg class="vibe-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                <line x1="6" y1="2" x2="6" y2="4"/>
+                <line x1="10" y1="2" x2="10" y2="4"/>
+                <line x1="14" y1="2" x2="14" y2="4"/>
+              </svg>
+            </div>
             <h3>Power Outlets &amp; Fast Wi-Fi</h3>
             <p>Quiet corners with natural daylight, comfortable seating, and reliable Wi-Fi for Ranchi's creators and students.</p>
+            <div class="vibe-meters" aria-label="Afternoon atmosphere levels">
+              <div class="vibe-meter-row">
+                <span>Focus</span>
+                <div class="meter-dots" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></div>
+              </div>
+              <div class="vibe-meter-row">
+                <span>Buzz</span>
+                <div class="meter-dots" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
             <span class="vibe-pairing">Best pairing: Black Coffee or Cold Coffee</span>
-          </div>
+          </article>
 
-          <div class="vibe-card vibe-charcoal" data-vibe-card="sunset">
-            <span class="vibe-kicker">02 / Fresh Kitchen</span>
+          <article class="vibe-card vibe-charcoal" data-vibe-card="sunset">
+            <div class="vibe-card-head">
+              <span class="vibe-kicker">02 / Fresh Kitchen</span>
+              <svg class="vibe-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4"/>
+                <path d="m4.93 4.93 2.83 2.83"/>
+                <path d="M2 12h4"/>
+                <path d="M18 12h4"/>
+                <path d="m19.07 4.93-2.83 2.83"/>
+                <path d="M6 16a6 6 0 0 1 12 0"/>
+                <line x1="2" y1="20" x2="22" y2="20"/>
+              </svg>
+            </div>
             <h3>Distinct Veg &amp; Non-Veg Prep</h3>
             <p>Dedicated preparation for our potato-based veg classics and chicken signatures so every group orders comfortably.</p>
+            <div class="vibe-meters" aria-label="Golden hour atmosphere levels">
+              <div class="vibe-meter-row">
+                <span>Focus</span>
+                <div class="meter-dots" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i></div>
+              </div>
+              <div class="vibe-meter-row">
+                <span>Buzz</span>
+                <div class="meter-dots" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i></div>
+              </div>
+            </div>
             <span class="vibe-pairing">Best pairing: Milk Tea + Classic Veg Sandwich</span>
-          </div>
+          </article>
 
-          <div class="vibe-card vibe-brass" data-vibe-card="evening">
-            <span class="vibe-kicker">03 / Evening Hangout</span>
+          <article class="vibe-card vibe-brass" data-vibe-card="evening">
+            <div class="vibe-card-head">
+              <span class="vibe-kicker">03 / Evening Hangout</span>
+              <svg class="vibe-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
             <h3>Warm Music &amp; Late Pours</h3>
-            <p>Open 2 PM to 10 PM for afternoon cold coffees, evening masala chai rounds, and shared baskets of fries &amp; wedges.</p>
+            <p>Open until 10 PM for evening masala chai rounds, grilled burgers, and shared baskets of fries &amp; wedges.</p>
+            <div class="vibe-meters" aria-label="Evening atmosphere levels">
+              <div class="vibe-meter-row">
+                <span>Focus</span>
+                <div class="meter-dots" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="vibe-meter-row">
+                <span>Buzz</span>
+                <div class="meter-dots" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></div>
+              </div>
+            </div>
             <span class="vibe-pairing">Best pairing: Veg / Non-Veg Meal (7% OFF)</span>
-          </div>
+          </article>
         </div>
+
+        <!-- Infographic Key Facts Strip -->
+        <dl class="vibe-facts-strip" aria-label="Seven Cafe Space Highlights">
+          <div class="vibe-fact">
+            <dt>8 HRS</dt>
+            <dd>Daily 2 PM – 10 PM</dd>
+          </div>
+          <div class="vibe-fact">
+            <dt>100%</dt>
+            <dd>Made Fresh to Order</dd>
+          </div>
+          <div class="vibe-fact">
+            <dt>2 ZONES</dt>
+            <dd>Separate Veg &amp; Non-Veg</dd>
+          </div>
+          <div class="vibe-fact">
+            <dt>7% OFF</dt>
+            <dd>Any 3-Pick Combo Meal</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -487,7 +587,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=45"></script>
-  <script src="script.js?v=45"></script>
+  <script src="menu-data.js?v=46"></script>
+  <script src="script.js?v=46"></script>
 </body>
 </html>
