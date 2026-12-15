@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="styles.css?v=66">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true">
@@ -151,50 +151,54 @@
     <!-- Complete Digital Menu Section -->
     <section class="menu-section section-pad" id="menu">
       <div class="container">
-        <div class="menu-intro">
-          <div>
-            <p class="editorial-kicker">SEVEN CAF&Eacute; &middot; MENU</p>
-            <h2 class="section-title">Crafted fresh to order.</h2>
+        <div class="menu-items-stage" id="menu-items-stage">
+          <div class="menu-sticky-head" id="menu-sticky-head">
+            <div class="menu-intro">
+              <div>
+                <p class="editorial-kicker">SEVEN CAF&Eacute; &middot; MENU</p>
+                <h2 class="section-title">Crafted fresh to order.</h2>
+              </div>
+              <p class="menu-intro-note">
+                Browse by <strong>Beverages</strong>, <strong>Food</strong>, or <strong>Sides</strong> &mdash; save your favorites for your next visit in Ranchi.
+              </p>
+            </div>
+
+            <!-- Clean Scannable Group Filter Strip (Hick's Law) -->
+            <div class="menu-group-bar" role="region" aria-label="Filter menu by Beverages, Food, or Sides">
+              <div class="group-pills" role="tablist" aria-label="Menu sections">
+                <button type="button" class="group-pill is-active" data-group="all" role="tab" aria-selected="true">All <span>14</span></button>
+                <button type="button" class="group-pill" data-group="bev" role="tab" aria-selected="false">Beverages <span>5</span></button>
+                <button type="button" class="group-pill" data-group="food" role="tab" aria-selected="false">Food <span>7</span></button>
+                <button type="button" class="group-pill" data-group="sides" role="tab" aria-selected="false">Sides <span>2</span></button>
+              </div>
+
+              <div class="group-utilities">
+                <div class="diet-filter" role="group" aria-label="Dietary filter">
+                  <button type="button" class="diet-btn is-active" data-diet="all" aria-label="All items" title="All" aria-pressed="true">
+                    <span class="diet-dot all" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="diet-btn" data-diet="veg" aria-label="Vegetarian only" title="Vegetarian" aria-pressed="false">
+                    <span class="diet-dot veg" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="diet-btn" data-diet="non-veg" aria-label="Non-vegetarian only" title="Non-vegetarian" aria-pressed="false">
+                    <span class="diet-dot non-veg" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <button type="button" class="saved-count-pill" id="saved-count-pill" aria-pressed="false" hidden>
+                  Saved: <strong id="saved-count-num">0</strong>
+                </button>
+              </div>
+            </div>
           </div>
-          <p class="menu-intro-note">
-            Browse by <strong>Beverages</strong>, <strong>Food</strong>, or <strong>Sides</strong> &mdash; save your favorites for your next visit in Ranchi.
+
+          <div id="menu-sections" class="menu-sections">
+            <!-- Categories & 14 Modern Menu Cards rendered from menu-data.js -->
+          </div>
+
+          <p id="menu-empty" class="menu-empty" hidden>
+            No items match this dietary filter. <button type="button" class="reset-link" id="reset-filter-btn">Show all 14 items</button>
           </p>
         </div>
-
-        <!-- Clean Scannable Group Filter Strip (Hick's Law) -->
-        <div class="menu-group-bar" role="region" aria-label="Filter menu by Beverages, Food, or Sides">
-          <div class="group-pills" role="tablist" aria-label="Menu sections">
-            <button type="button" class="group-pill is-active" data-group="all" role="tab" aria-selected="true">All <span>14</span></button>
-            <button type="button" class="group-pill" data-group="bev" role="tab" aria-selected="false">Beverages <span>5</span></button>
-            <button type="button" class="group-pill" data-group="food" role="tab" aria-selected="false">Food <span>7</span></button>
-            <button type="button" class="group-pill" data-group="sides" role="tab" aria-selected="false">Sides <span>2</span></button>
-          </div>
-
-          <div class="group-utilities">
-            <div class="diet-filter" role="group" aria-label="Dietary filter">
-              <button type="button" class="diet-btn is-active" data-diet="all" aria-label="All items" title="All" aria-pressed="true">
-                <span class="diet-dot all" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="diet-btn" data-diet="veg" aria-label="Vegetarian only" title="Vegetarian" aria-pressed="false">
-                <span class="diet-dot veg" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="diet-btn" data-diet="non-veg" aria-label="Non-vegetarian only" title="Non-vegetarian" aria-pressed="false">
-                <span class="diet-dot non-veg" aria-hidden="true"></span>
-              </button>
-            </div>
-            <button type="button" class="saved-count-pill" id="saved-count-pill" aria-pressed="false" hidden>
-              Saved: <strong id="saved-count-num">0</strong>
-            </button>
-          </div>
-        </div>
-
-        <div id="menu-sections" class="menu-sections">
-          <!-- Categories & 14 Modern Menu Cards rendered from menu-data.js -->
-        </div>
-
-        <p id="menu-empty" class="menu-empty" hidden>
-          No items match this dietary filter. <button type="button" class="reset-link" id="reset-filter-btn">Show all 14 items</button>
-        </p>
 
         <!-- MEALS Section -->
         <section class="meals-section" id="cat-meals" data-cat-id="meals" aria-labelledby="meals-heading">
@@ -641,7 +645,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=65"></script>
-  <script src="script.js?v=65"></script>
+  <script src="menu-data.js?v=66"></script>
+  <script src="script.js?v=66"></script>
 </body>
 </html>

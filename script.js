@@ -583,6 +583,39 @@
     });
   }
 
+  // Sticky Menu Heading & Para (hides softly when Meals or next section enters)
+  const menuStage = document.getElementById('menu-items-stage');
+  const menuStickyHead = document.getElementById('menu-sticky-head');
+  const mealsSection = document.getElementById('cat-meals');
+
+  if (menuStage && menuStickyHead && mealsSection) {
+    let menuScrollTicking = false;
+    const updateMenuStickyState = () => {
+      menuScrollTicking = false;
+      const stageRect = menuStage.getBoundingClientRect();
+      const mealsRect = mealsSection.getBoundingClientRect();
+      const headerHeight = 76;
+      const isStuck = stageRect.top <= headerHeight && stageRect.bottom > headerHeight + 120;
+      const mealsEntering = mealsRect.top <= window.innerHeight * 0.72;
+
+      menuStickyHead.classList.toggle('is-stuck', isStuck);
+      menuStickyHead.classList.toggle('is-hidden', isStuck && mealsEntering);
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!menuScrollTicking) {
+          menuScrollTicking = true;
+          window.requestAnimationFrame(updateMenuStickyState);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateMenuStickyState, { passive: true });
+    updateMenuStickyState();
+  }
+
   renderMenuSections();
   applyMenuFilters();
   syncSavedCounter();
