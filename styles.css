@@ -681,7 +681,8 @@ a {
 /* Complete Digital Menu Section */
 .menu-section {
   background: rgba(242, 239, 229, 0.86);
-  padding-block: clamp(2rem, 4vw, 3rem);
+  min-height: calc(100svh - 76px);
+  padding-block: clamp(2.5rem, 4.5vw, 3.5rem);
 }
 
 .menu-intro {
@@ -1852,7 +1853,10 @@ a {
   color: var(--ivory);
   border-top: 1px solid var(--border-brass);
   border-bottom: 1px solid var(--border-brass);
-  padding-block: clamp(4rem, 6.5vw, 5.5rem);
+  min-height: calc(100svh - 76px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
 }
 
 .vibe-bg-media,
@@ -1875,6 +1879,7 @@ a {
 .visit-grid {
   position: relative;
   z-index: 1;
+  width: 100%;
 }
 
 .vibe-header {
