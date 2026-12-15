@@ -122,7 +122,7 @@
       }
 
       if (feedback) {
-        feedback.textContent = `You're on the Ranchi opening list, ${name}! See you at SEVEN soon.`;
+        feedback.textContent = `Thanks, ${name}! We've received your visit request and look forward to welcoming you at SEVEN.`;
         feedback.className = 'form-feedback is-success';
       }
       form.reset();
