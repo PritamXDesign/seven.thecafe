@@ -1834,12 +1834,19 @@ a {
   color: rgba(242, 239, 229, 0.84);
 }
 
-/* Vibe Section (Interactive Timeline + Full-Bleed Atmospheric BG) */
+/* Vibe Section (Interactive Timeline + Dark Brand Surface over Fixed BG) */
 .vibe-section {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.84);
-  border-top: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    rgba(18, 46, 38, 0.88) 0%,
+    rgba(24, 60, 50, 0.84) 55%,
+    rgba(16, 42, 34, 0.9) 100%
+  );
+  color: var(--ivory);
+  border-top: 1px solid var(--border-brass);
+  border-bottom: 1px solid var(--border-brass);
   padding-block: clamp(4rem, 6.5vw, 5.5rem);
 }
 
@@ -1870,6 +1877,14 @@ a {
   margin-bottom: 1.75rem;
 }
 
+.vibe-header .editorial-kicker {
+  color: var(--yellow);
+}
+
+.vibe-header .section-title {
+  color: var(--white);
+}
+
 .vibe-timeline {
   display: grid;
   grid-template-columns: 1fr;
@@ -1890,17 +1905,21 @@ a {
   gap: 0.15rem;
   padding: 0.7rem 1.15rem;
   border-radius: var(--radius-md);
-  border: 1.5px solid var(--border);
-  background: var(--ivory-card);
-  color: var(--charcoal);
+  border: 1.5px solid rgba(242, 239, 229, 0.22);
+  background: rgba(14, 36, 30, 0.72);
+  color: var(--ivory);
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
 }
 
+.vibe-tab:hover {
+  border-color: rgba(255, 225, 0, 0.55);
+}
+
 .vibe-tab.is-active {
-  background: var(--forest);
-  border-color: var(--forest);
-  color: var(--white);
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--forest-deep);
 }
 
 .vibe-time {
@@ -1908,11 +1927,11 @@ a {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--brass-ink);
+  color: rgba(242, 239, 229, 0.78);
 }
 
 .vibe-tab.is-active .vibe-time {
-  color: var(--yellow);
+  color: var(--forest-deep);
 }
 
 .vibe-tab strong {
@@ -1959,15 +1978,17 @@ a {
 }
 
 .vibe-forest {
-  background: var(--forest);
+  background: rgba(16, 42, 34, 0.92);
+  border-color: rgba(242, 239, 229, 0.18);
 }
 
 .vibe-charcoal {
-  background: var(--charcoal);
+  background: rgba(32, 35, 33, 0.92);
+  border-color: rgba(242, 239, 229, 0.18);
 }
 
 .vibe-brass {
-  background: var(--forest-deep);
+  background: rgba(12, 32, 26, 0.94);
   border: 1px solid var(--border-brass);
 }
 
