@@ -2009,13 +2009,15 @@ a {
 .vibe-card {
   padding: 1.85rem;
   border-radius: var(--radius-md);
-  background: rgba(14, 36, 30, 0.92);
+  background: rgba(14, 36, 30, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--ivory);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  border: 1px solid rgba(242, 239, 229, 0.16);
-  box-shadow: 0 12px 30px rgba(10, 26, 21, 0.24);
+  border: 1px solid rgba(242, 239, 229, 0.18);
+  box-shadow: 0 12px 30px rgba(10, 26, 21, 0.22);
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, transform 0.18s ease;
 }
@@ -2079,10 +2081,12 @@ a {
 }
 
 .vibe-card.is-highlighted {
-  background: var(--white);
-  border-color: var(--yellow);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.72);
   color: var(--charcoal);
-  box-shadow: 0 0 0 1px var(--yellow), 0 18px 38px rgba(10, 26, 21, 0.28);
+  box-shadow: 0 18px 38px rgba(10, 26, 21, 0.24);
 }
 
 .vibe-pairing {
@@ -2098,15 +2102,15 @@ a {
 .vibe-forest,
 .vibe-charcoal,
 .vibe-brass {
-  background: rgba(14, 36, 30, 0.92);
-  border-color: rgba(242, 239, 229, 0.16);
+  background: rgba(14, 36, 30, 0.72);
+  border-color: rgba(242, 239, 229, 0.18);
 }
 
 .vibe-card.is-highlighted.vibe-forest,
 .vibe-card.is-highlighted.vibe-charcoal,
 .vibe-card.is-highlighted.vibe-brass {
-  background: var(--white);
-  border-color: var(--yellow);
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(255, 255, 255, 0.72);
 }
 
 .vibe-kicker {
@@ -2148,8 +2152,8 @@ a {
 }
 
 .vibe-card.is-highlighted .vibe-meters {
-  background: var(--yellow);
-  border-color: rgba(18, 46, 38, 0.14);
+  background: rgba(24, 60, 50, 0.08);
+  border-color: rgba(24, 60, 50, 0.14);
 }
 
 .vibe-card.is-highlighted .vibe-meter-row {
