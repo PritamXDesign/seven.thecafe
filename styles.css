@@ -583,7 +583,7 @@ a {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(1.5rem, 3vw, 2.25rem);
+  gap: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
 .philosophy-header {
@@ -683,22 +683,20 @@ a {
 }
 
 .menu-intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
+  display: block;
+  max-width: 68ch;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
 }
 
 .menu-intro .section-title {
-  margin-bottom: 0;
+  margin-bottom: 0.75rem;
 }
 
 .menu-intro-note {
   margin: 0;
-  max-width: 44ch;
-  font-size: 0.92rem;
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.65;
   color: var(--muted);
 }
 
@@ -1873,17 +1871,9 @@ a {
   z-index: 1;
 }
 
-.vibe-top-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
-}
-
 .vibe-header {
-  max-width: 700px;
+  max-width: 68ch;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
 }
 
 .vibe-header .editorial-kicker {
@@ -1892,37 +1882,13 @@ a {
 
 .vibe-header .section-title {
   color: var(--white);
+  margin-bottom: 0.85rem;
 }
 
-.vibe-rhythm-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 1.05rem;
-  border-radius: var(--radius-md);
-  background: rgba(14, 36, 30, 0.78);
-  border: 1px solid var(--border-brass);
-}
-
-.rhythm-num {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--yellow);
-}
-
-.rhythm-meta strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  color: var(--white);
-}
-
-.rhythm-meta span {
-  display: block;
-  font-size: 0.74rem;
-  color: rgba(242, 239, 229, 0.78);
+.vibe-lead {
+  margin: 0;
+  color: rgba(242, 239, 229, 0.88);
+  max-width: 62ch;
 }
 
 .vibe-track-wrap {
