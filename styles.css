@@ -1933,9 +1933,9 @@ a {
   gap: 0.85rem;
   padding: 0.78rem 1.05rem;
   border-radius: var(--radius-md);
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  background: var(--white);
-  color: var(--forest-deep);
+  border: 1.5px solid rgba(242, 239, 229, 0.22);
+  background: rgba(14, 36, 30, 0.9);
+  color: var(--ivory);
   cursor: pointer;
   text-align: left;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
@@ -1951,9 +1951,9 @@ a {
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 800;
-  background: var(--forest);
+  background: rgba(255, 225, 0, 0.14);
   color: var(--yellow);
-  border: 1px solid var(--forest);
+  border: 1px solid rgba(255, 225, 0, 0.35);
 }
 
 .vibe-tab-text {
@@ -1963,7 +1963,7 @@ a {
 }
 
 .vibe-tab:hover {
-  border-color: var(--yellow);
+  border-color: rgba(255, 225, 0, 0.55);
 }
 
 .vibe-tab.is-active {
@@ -1983,7 +1983,7 @@ a {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--brass-ink);
+  color: rgba(242, 239, 229, 0.78);
 }
 
 .vibe-tab.is-active .vibe-time {
