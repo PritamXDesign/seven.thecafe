@@ -187,7 +187,7 @@
   const menuEmpty = document.getElementById('menu-empty');
   const resetFilterBtn = document.getElementById('reset-filter-btn');
   const groupPills = document.querySelectorAll('.group-pill');
-  const vegOnlyBtn = document.getElementById('veg-only-btn');
+  const dietBtns = document.querySelectorAll('.diet-btn');
   const savedCountPill = document.getElementById('saved-count-pill');
   const savedCountNum = document.getElementById('saved-count-num');
 
@@ -206,7 +206,7 @@
 
   const STORAGE_SAVED_KEY = 'seven_cafe_saved_picks_v1';
   let activeGroup = 'all';
-  let vegOnly = false;
+  let activeDiet = 'all';
   let savedOnly = false;
   let savedIds = [];
   try {
@@ -478,7 +478,7 @@
       let chapterVisible = 0;
 
       chapter.querySelectorAll('.modern-menu-card').forEach((card) => {
-        const dietMatches = !vegOnly || card.dataset.diet === 'veg';
+        const dietMatches = activeDiet === 'all' || card.dataset.diet === activeDiet;
         const savedMatches = !savedOnly || savedIds.includes(card.dataset.productId);
         const show = groupMatches && dietMatches && savedMatches;
         card.hidden = !show;
@@ -509,13 +509,17 @@
     });
   });
 
-  if (vegOnlyBtn) {
-    vegOnlyBtn.addEventListener('click', () => {
-      vegOnly = !vegOnly;
-      vegOnlyBtn.setAttribute('aria-pressed', String(vegOnly));
+  dietBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDiet = btn.dataset.diet || 'all';
+      dietBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle('is-active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
+      });
       applyMenuFilters();
     });
-  }
+  });
 
   if (savedCountPill) {
     savedCountPill.addEventListener('click', () => {
@@ -528,14 +532,18 @@
   if (resetFilterBtn) {
     resetFilterBtn.addEventListener('click', () => {
       activeGroup = 'all';
-      vegOnly = false;
+      activeDiet = 'all';
       savedOnly = false;
       groupPills.forEach((p) => {
         const isAll = p.dataset.group === 'all';
         p.classList.toggle('is-active', isAll);
         p.setAttribute('aria-selected', String(isAll));
       });
-      if (vegOnlyBtn) vegOnlyBtn.setAttribute('aria-pressed', 'false');
+      dietBtns.forEach((b) => {
+        const isAll = b.dataset.diet === 'all';
+        b.classList.toggle('is-active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
+      });
       if (savedCountPill) savedCountPill.setAttribute('aria-pressed', 'false');
       applyMenuFilters();
     });

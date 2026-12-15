@@ -777,7 +777,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--forest);
+  border: 1px solid rgba(24, 60, 50, 0.22);
   padding: 0.28rem;
   border-radius: 999px;
 }

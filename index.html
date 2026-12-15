@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Numans&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=46">
+  <link rel="stylesheet" href="styles.css?v=47">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true">
@@ -137,9 +137,17 @@
           </div>
 
           <div class="group-utilities">
-            <button type="button" class="veg-toggle-pill" id="veg-only-btn" aria-pressed="false">
-              <span class="diet-dot veg" aria-hidden="true"></span>Veg Only
-            </button>
+            <div class="diet-filter" role="group" aria-label="Dietary filter">
+              <button type="button" class="diet-btn is-active" data-diet="all" aria-label="All items" title="All" aria-pressed="true">
+                <span class="diet-dot all" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="diet-btn" data-diet="veg" aria-label="Vegetarian only" title="Vegetarian" aria-pressed="false">
+                <span class="diet-dot veg" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="diet-btn" data-diet="non-veg" aria-label="Non-vegetarian only" title="Non-vegetarian" aria-pressed="false">
+                <span class="diet-dot non-veg" aria-hidden="true"></span>
+              </button>
+            </div>
             <button type="button" class="saved-count-pill" id="saved-count-pill" aria-pressed="false" hidden>
               Saved: <strong id="saved-count-num">0</strong>
             </button>
@@ -587,7 +595,7 @@
     </div>
   </dialog>
 
-  <script src="menu-data.js?v=46"></script>
-  <script src="script.js?v=46"></script>
+  <script src="menu-data.js?v=47"></script>
+  <script src="script.js?v=47"></script>
 </body>
 </html>
