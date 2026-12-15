@@ -684,7 +684,7 @@ a {
 
 .menu-intro {
   display: block;
-  max-width: 68ch;
+  max-width: none;
   margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
 }
 
@@ -694,7 +694,7 @@ a {
 
 .menu-intro-note {
   margin: 0;
-  max-width: 62ch;
+  max-width: none;
   font-size: 1rem;
   line-height: 1.65;
   color: var(--muted);
@@ -1872,7 +1872,7 @@ a {
 }
 
 .vibe-header {
-  max-width: 68ch;
+  max-width: none;
   margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
 }
 
@@ -1888,7 +1888,7 @@ a {
 .vibe-lead {
   margin: 0;
   color: rgba(242, 239, 229, 0.88);
-  max-width: 62ch;
+  max-width: none;
 }
 
 .vibe-track-wrap {
