@@ -1653,9 +1653,7 @@ a {
 }
 
 .meal-card-nonveg {
-  background: rgba(24, 60, 50, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--forest);
   color: var(--ivory);
   border-color: var(--border-brass);
 }
