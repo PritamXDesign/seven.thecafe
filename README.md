@@ -2,30 +2,37 @@
 
 **Brews, Bites & Good Times.**
 
-Single-page website and interactive digital launch menu for **SEVEN: The Cafe**, opening soon in **Ranchi, Jharkhand**.
+Single-page website and interactive digital menu for **SEVEN: The Cafe**, open daily (`2:00 PM – 10:00 PM`) in **Ranchi, Jharkhand**.
 
 ## Features
 
-- **Editorial Landing Experience**: Hero section, *Why "SEVEN"* story, Ranchi Vibe highlights, and an Opening List signup (inline form + modal).
-- **Complete 10-Item Digital Menu**: Driven by a single structured data source (`menu-data.js`) across six ordered categories:
-  1. **Coffee** — `01. THE LAYOVER` (Classic Hot Black Coffee, ₹69), `02. THE LONG HAUL` (Classic Cold Coffee, ₹129)
-  2. **Tea** — `03. THE CHAI ROUTE` (Indian Masala Tea, ₹40)
-  3. **Burgers** — `04. THE PIT STOP` (Classic Veg Burger, ₹99), `05. HIGHWAY 7` (Classic Chicken Burger, ₹149)
-  4. **Sandwiches** — `06. THE GREEN ROUTE` (Grilled Veg Sandwich, ₹89), `07. THE EXPLORER` (Grilled Chicken Sandwich, ₹129)
-  5. **Hotdogs** — `08. THE LONG ROUTE` (Classic American Chicken Hotdog, ₹139)
-  6. **Sides** — `09. THE DETOUR` (Classic French Fries, ₹79), `10. THE TRAIL MIX` (Seasoned Potato Wedges, ₹99)
-- **Interactive Controls**: Sticky category navigation with scroll-spy, `All / Vegetarian / Non-vegetarian` dietary filter, and a **Recipe & Details** modal showing ingredients, preparation steps, temperature, and serving size.
-- **Brand Identity**: Forest Green (`#183C32`), Charcoal (`#202321`), Warm Ivory (`#F2EFE5`), Mustard Yellow (`#FFE100`), and Muted Brass (`#B49A70`), paired with **Numans** and **Outfit** typography and dark/light transparent PNG logos.
+- **Fixed Full-Site Backdrop & Frosted Surfaces**: Full-viewport fixed café photography (`assets/hero-cafe.jpg`) with translucent sections and frosted-glass cards across desktop and mobile.
+- **Editorial Sections**:
+  - **Hero**: Centered brand logo, daily hours (`2 PM – 10 PM`), quick stats, and **Reserve a Table** modal trigger.
+  - **Why "SEVEN" (`#philosophy`)**: Custom `7` vector mark and core kitchen promises (*Fresh to Order*, *Separate Veg & Non-Veg Prep*, *2 PM – 10 PM Daily*).
+  - **Complete 14-Item Digital Menu (`#menu`)**: Grouped into **Beverages (5)**, **Food (7)**, and **Sides (2)** from `menu-data.js`:
+    1. **Coffee (3)** — `BLACK COFFEE`, `COLD COFFEE`, `MILK COFFEE`
+    2. **Tea (2)** — `MILK TEA`, `BLACK TEA`
+    3. **Burgers (3)** — `CLASSIC VEG BURGER`, `CLASSIC CHICKEN BURGER`, `CLUB CHICKEN BURGER`
+    4. **Sandwiches (3)** — `CLASSIC VEG SANDWICH`, `CLASSIC CHICKEN SANDWICH`, `CLUB CHICKEN SANDWICH`
+    5. **Hotdogs (1)** — `CLASSIC CHICKEN HOTDOG`
+    6. **Sides (2)** — `CLASSIC FRENCH FRIES`, `POTATO WEDGES`
+  - **Interactive Menu Controls**: Sticky menu heading + filter bar (fades out smoothly at Meals), `All / Beverages / Food / Sides` tabs, 3-dot dietary filter (White = All, Green = Vegetarian, Red = Non-vegetarian), local-storage `Save` / `Saved` filter, and a **Recipe & Details** modal.
+  - **Meals (`#cat-meals`)**: Customizable **Veg Meal** and **Non-Veg Meal** builders (*Three Picks. One Meal. 7% Less.*) with live triptych photography previews.
+  - **The Ranchi Vibe (`#space`)**: Dark forest-green interactive infographic with a 20-second circular clock-ring auto-advance timer across three daily slots (`Focus & First Pour`, `Chai & Golden Hour`, `Late Bites & Hangout`), Focus/Buzz meters, and key facts strip.
+  - **Visit & Reservations (`#visit`)**: Ranchi hours (`2:00 PM – 10:00 PM`), contact (`hello@seventhecafe.in` · [@seventhecafe.in](https://www.instagram.com/seventhecafe.in/)), and **Reserve Your Spot** form.
+- **Local SEO**: Ranchi-focused metadata, Open Graph/Twitter tags, and `CafeOrCoffeeShop` Schema.org JSON-LD.
+- **Brand Identity**: Forest Green (`#183C32` / `#122E26`), Warm Ivory (`#F2EFE5`), Mustard Yellow (`#FFE100`), and Muted Brass (`#B49A70`), paired with **Numans** and **Outfit** typography.
 
 ## Project Structure
 
 ```text
 seven-the-cafe/
-├── index.html       # Single-page layout, hero, menu container, visit form & modals
-├── styles.css       # Editorial styling, palette tokens, responsive grid & dialogs
-├── menu-data.js     # Structured menu categories, products, prices & recipes
-├── script.js        # Menu rendering, filters, scroll-spy & modal/form handlers
-├── assets/          # Brand logos, marks & individual product photography
+├── index.html       # Single-page layout, SEO/JSON-LD, menu container, visit form & modals
+├── styles.css       # Brand tokens, fixed backdrop, frosted glass, responsive grid & animations
+├── menu-data.js     # Structured 14-item menu categories, recipes & meal options
+├── script.js        # Menu rendering, filters, sticky fade, 20s vibe clock, modals & forms
+├── assets/          # Brand logos, marks & 45-degree matched product photography
 └── README.md
 ```
 
