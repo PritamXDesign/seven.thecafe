@@ -274,8 +274,13 @@
 
   function syncSavedCounter() {
     if (!savedCountPill || !savedCountNum) return;
-    savedCountPill.hidden = savedIds.length === 0;
+    const isEmpty = savedIds.length === 0;
+    savedCountPill.hidden = isEmpty;
     savedCountNum.textContent = String(savedIds.length);
+    if (isEmpty && savedOnly) {
+      savedOnly = false;
+      savedCountPill.setAttribute('aria-pressed', 'false');
+    }
   }
 
   function toggleSavedItem(id, btn) {
@@ -294,6 +299,9 @@
     btn.setAttribute('aria-pressed', String(isSaved));
     btn.textContent = isSaved ? '★ Saved' : '☆ Save';
     syncSavedCounter();
+    if (savedOnly) {
+      applyMenuFilters();
+    }
   }
 
   function createDietPill(product) {
@@ -596,7 +604,7 @@
       const mealsRect = mealsSection.getBoundingClientRect();
       const headerHeight = 76;
       const isStuck = stageRect.top <= headerHeight && stageRect.bottom > headerHeight + 120;
-      const mealsEntering = mealsRect.top <= window.innerHeight * 0.72;
+      const mealsEntering = mealsRect.top <= headerHeight + menuStickyHead.offsetHeight + 48;
 
       menuStickyHead.classList.toggle('is-stuck', isStuck);
       menuStickyHead.classList.toggle('is-hidden', isStuck && mealsEntering);

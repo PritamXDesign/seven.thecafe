@@ -736,6 +736,21 @@ a {
   margin-bottom: 0;
 }
 
+@media (max-width: 720px) {
+  .menu-sticky-head {
+    padding: 0.55rem 0.85rem 0.65rem;
+    margin-inline: -0.85rem;
+  }
+
+  .menu-sticky-head.is-stuck .menu-intro {
+    margin-bottom: 0.6rem;
+  }
+
+  .menu-sticky-head.is-stuck .menu-intro-note {
+    display: none;
+  }
+}
+
 .menu-toolbar {
   position: sticky;
   top: 76px;
