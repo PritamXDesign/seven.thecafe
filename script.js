@@ -284,6 +284,7 @@
   }
 
   function toggleSavedItem(id, btn) {
+    const wasSavedOnly = savedOnly;
     if (savedIds.includes(id)) {
       savedIds = savedIds.filter((x) => x !== id);
     } else {
@@ -299,7 +300,7 @@
     btn.setAttribute('aria-pressed', String(isSaved));
     btn.textContent = isSaved ? '★ Saved' : '☆ Save';
     syncSavedCounter();
-    if (savedOnly) {
+    if (wasSavedOnly) {
       applyMenuFilters();
     }
   }
