@@ -2309,10 +2309,10 @@ a {
   overflow: hidden;
   background: rgba(242, 239, 229, 0.85);
   border-top: 1px solid var(--border);
-  min-height: calc(100svh - 196px);
+  min-height: calc(100svh - 176px);
   display: flex;
   align-items: center;
-  padding-block: clamp(2rem, 3.5vw, 3rem);
+  padding-block: clamp(1.25rem, 2.2vw, 1.75rem);
 }
 
 .visit-grid {
@@ -2364,7 +2364,7 @@ a {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(180, 154, 112, 0.42);
   border-radius: var(--radius-lg);
-  padding: clamp(1.85rem, 4vw, 2.65rem);
+  padding: clamp(1.4rem, 2.6vw, 1.95rem);
   box-shadow: var(--shadow-soft);
 }
 
@@ -2471,7 +2471,7 @@ a {
 .site-footer {
   background: rgba(18, 46, 38, 0.92);
   color: var(--ivory);
-  padding-block: 2.25rem;
+  padding-block: 1.5rem;
   border-top: 1px solid var(--border-brass);
 }
 
