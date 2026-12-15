@@ -2042,8 +2042,8 @@ a {
   gap: 0.45rem;
   padding: 0.65rem 0.8rem;
   border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(242, 239, 229, 0.1);
+  background: var(--yellow);
+  border: 1px solid rgba(18, 46, 38, 0.14);
 }
 
 .vibe-meter-row {
@@ -2053,10 +2053,10 @@ a {
   gap: 0.75rem;
   font-family: var(--font-display);
   font-size: 0.74rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(242, 239, 229, 0.8);
+  color: var(--forest-deep);
 }
 
 .meter-dots {
@@ -2070,11 +2070,11 @@ a {
   width: 14px;
   height: 5px;
   border-radius: 999px;
-  background: rgba(242, 239, 229, 0.18);
+  background: rgba(18, 46, 38, 0.2);
 }
 
 .meter-dots i.is-on {
-  background: var(--yellow);
+  background: var(--forest-deep);
 }
 
 .vibe-card.is-highlighted {
@@ -2138,26 +2138,12 @@ a {
 
 .vibe-card.is-highlighted .vibe-icon,
 .vibe-card.is-highlighted h3,
-.vibe-card.is-highlighted .vibe-meter-row,
 .vibe-card.is-highlighted .vibe-pairing {
   color: var(--forest);
 }
 
 .vibe-card.is-highlighted p {
   color: var(--muted);
-}
-
-.vibe-card.is-highlighted .vibe-meters {
-  background: var(--ivory-card);
-  border-color: var(--border);
-}
-
-.vibe-card.is-highlighted .meter-dots i {
-  background: rgba(24, 60, 50, 0.16);
-}
-
-.vibe-card.is-highlighted .meter-dots i.is-on {
-  background: var(--forest);
 }
 
 .vibe-card.is-highlighted .vibe-pairing {
