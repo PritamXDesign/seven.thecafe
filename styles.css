@@ -1969,7 +1969,7 @@ a {
 .vibe-tab.is-active {
   background: var(--yellow);
   border-color: var(--yellow);
-  color: var(--white);
+  color: var(--forest-deep);
 }
 
 .vibe-tab.is-active .vibe-node {
@@ -1987,7 +1987,7 @@ a {
 }
 
 .vibe-tab.is-active .vibe-time {
-  color: var(--white);
+  color: var(--forest-deep);
 }
 
 .vibe-tab strong {
