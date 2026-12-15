@@ -1950,10 +1950,11 @@ a {
 }
 
 .vibe-node {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   flex-shrink: 0;
   font-family: var(--font-display);
@@ -1961,7 +1962,33 @@ a {
   font-weight: 800;
   background: rgba(255, 225, 0, 0.14);
   color: var(--yellow);
-  border: 1px solid rgba(255, 225, 0, 0.35);
+  border: 1.5px solid rgba(255, 225, 0, 0.35);
+}
+
+.vibe-ring {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.vibe-ring-track,
+.vibe-ring-progress {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.vibe-ring-track {
+  stroke: transparent;
+}
+
+.vibe-ring-progress {
+  stroke: transparent;
+  stroke-dasharray: 113.1;
+  stroke-dashoffset: 113.1;
+  stroke-linecap: round;
 }
 
 .vibe-tab-text {
@@ -1985,7 +2012,25 @@ a {
 .vibe-tab.is-active .vibe-node {
   background: var(--white);
   color: var(--forest-deep);
-  border-color: var(--white);
+  border-color: transparent;
+}
+
+.vibe-tab.is-active .vibe-ring-track {
+  stroke: rgba(18, 46, 38, 0.16);
+}
+
+.vibe-tab.is-active .vibe-ring-progress {
+  stroke: var(--forest-deep);
+  animation: vibeClock 20s linear forwards;
+}
+
+@keyframes vibeClock {
+  from {
+    stroke-dashoffset: 113.1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .vibe-time {

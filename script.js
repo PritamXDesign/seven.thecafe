@@ -159,25 +159,52 @@
     });
   });
 
-  // Interactive Ranchi Vibe Time-Slot Switcher
-  const vibeTabs = document.querySelectorAll('.vibe-tab');
+  // Interactive Ranchi Vibe Time-Slot Switcher (with 20s Clock Ring Timer)
+  const vibeTabs = Array.from(document.querySelectorAll('.vibe-tab'));
   const vibeCards = document.querySelectorAll('[data-vibe-card]');
+  const vibeOrder = vibeTabs.map((t) => t.dataset.vibe);
+  const VIBE_INTERVAL_MS = 20000;
+  let vibeTimerId = null;
+
+  const scheduleNextVibe = (currentTarget) => {
+    if (vibeTimerId) {
+      window.clearTimeout(vibeTimerId);
+    }
+    if (!vibeOrder.length) return;
+    vibeTimerId = window.setTimeout(() => {
+      const idx = vibeOrder.indexOf(currentTarget);
+      const nextTarget = vibeOrder[(idx + 1) % vibeOrder.length];
+      setActiveVibe(nextTarget);
+    }, VIBE_INTERVAL_MS);
+  };
+
   const setActiveVibe = (target) => {
     vibeTabs.forEach((t) => {
       const active = t.dataset.vibe === target;
-      t.classList.toggle('is-active', active);
+      t.classList.remove('is-active');
+      if (active) {
+        // Restart the 20s SVG clock ring animation cleanly
+        void t.offsetWidth;
+        t.classList.add('is-active');
+      }
       t.setAttribute('aria-selected', String(active));
     });
     vibeCards.forEach((c) => {
       c.classList.toggle('is-highlighted', c.dataset.vibeCard === target);
     });
+    scheduleNextVibe(target);
   };
+
   vibeTabs.forEach((tab) => {
     tab.addEventListener('click', () => setActiveVibe(tab.dataset.vibe));
   });
   vibeCards.forEach((card) => {
     card.addEventListener('click', () => setActiveVibe(card.dataset.vibeCard));
   });
+
+  if (vibeOrder.length) {
+    scheduleNextVibe(vibeOrder[0]);
+  }
 
   // Render Grouped Modern Menu (Beverages / Food / Sides) + Shortlist Retention UX
   const data = window.SEVEN_MENU_DATA;
